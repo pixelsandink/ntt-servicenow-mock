@@ -84,10 +84,8 @@ h1,h2,h3,h4{font-family:var(--display);font-weight:300;color:var(--navy);text-wr
 /* ---------- Header ---------- */
 .site-header{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.97);border-bottom:1px solid var(--line)}
 .header-row{display:flex;align-items:center;gap:14px 22px;min-height:74px;flex-wrap:wrap}
-.brand{display:flex;flex-direction:column;align-items:flex-start;text-decoration:none;line-height:1;flex:none}
-.brand-logo{display:block;height:30px;width:auto}
-/* descriptor sits under the wordmark, clear of the symbol (26% of the logo's width) */
-.brand-sub{font:500 11.5px/1 var(--body);color:var(--navy);margin:6px 0 0 26%;white-space:nowrap}
+.brand{display:flex;align-items:center;text-decoration:none;line-height:1;flex:none}
+.brand-logo{display:block;height:32px;width:auto}
 .lockup{display:flex;align-items:center;gap:7px;padding-left:18px;border-left:1px solid var(--line);font:600 13px/1.2 var(--body);color:var(--navy);flex:none}
 .lockup small{display:block;font:500 11.5px/1.2 var(--body);color:var(--muted)}
 /* the badge file carries its own 5% clear margin */
@@ -315,7 +313,6 @@ h1,h2,h3,h4{font-family:var(--display);font-weight:300;color:var(--navy);text-wr
 .site-footer{background:var(--navy);color:#A9B4C6;font-size:14.5px;padding:56px 0 34px}
 .foot-grid{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:36px}
 .site-footer .brand-logo{height:34px;filter:brightness(0) invert(1)}
-.site-footer .brand-sub{color:#A9B4C6}
 .foot-grid h4{font:600 13px/1 var(--body);letter-spacing:.1em;text-transform:uppercase;color:#fff;margin-bottom:16px}
 .foot-grid li+li{margin-top:10px}
 .site-footer a{color:#D5DEEA;text-decoration:none}
@@ -357,7 +354,7 @@ h1,h2,h3,h4{font-family:var(--display);font-weight:300;color:var(--navy);text-wr
   .map-foot b+span::before{display:none}
   .lockup{padding-left:14px}
   .lockup-badge{width:46px;height:46px}
-  .brand-logo{height:26px}
+  .brand-logo{height:28px}
   .header-cta{display:none}
   .hero{padding:44px 0 120px}
   .lane{grid-template-columns:minmax(0,1fr);gap:12px}
@@ -656,9 +653,8 @@ dialog.sitemap::backdrop{background:rgba(7,15,38,.62)}
 
 <header class="site-header" id="top">
   <div class="wrap header-row">
-    <a class="brand" href="#/" aria-label="NTT DATA Business Solutions, home">
+    <a class="brand" href="#/" aria-label="NTT DATA, home">
       <img class="brand-logo" src="assets/ntt-data-logo.png" alt="" width="1313" height="269">
-      <span class="brand-sub">Business Solutions</span>
     </a>
     <div class="lockup">
       <img class="lockup-badge" src="assets/servicenow-global-elite-partner.webp" alt="ServiceNow" width="600" height="600">
@@ -3467,7 +3463,7 @@ dialog.sitemap::backdrop{background:rgba(7,15,38,.62)}
   <div class="wrap">
     <div class="foot-grid">
       <div>
-        <span class="brand"><img class="brand-logo" src="assets/ntt-data-logo.png" alt="NTT DATA" width="1313" height="269"><span class="brand-sub">Business Solutions</span></span>
+        <span class="brand"><img class="brand-logo" src="assets/ntt-data-logo.png" alt="NTT DATA" width="1313" height="269"></span>
         <div class="foot-lockup"><img class="foot-badge" src="assets/servicenow-global-elite-partner.webp" alt="ServiceNow Global Elite Partner" width="600" height="600"></div>
       </div>
       <div>

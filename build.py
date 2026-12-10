@@ -1207,9 +1207,8 @@ def build():
 
 <header class="site-header" id="top">
   <div class="wrap header-row">
-    <a class="brand" href="#/" aria-label="NTT DATA Business Solutions, home">
+    <a class="brand" href="#/" aria-label="NTT DATA, home">
       {logo_img()}
-      <span class="brand-sub">Business Solutions</span>
     </a>
     <div class="lockup">
       {badge_img("lockup-badge", "ServiceNow")}
@@ -1228,7 +1227,7 @@ def build():
   <div class="wrap">
     <div class="foot-grid">
       <div>
-        <span class="brand">{logo_img("NTT DATA")}<span class="brand-sub">Business Solutions</span></span>
+        <span class="brand">{logo_img("NTT DATA")}</span>
         <div class="foot-lockup">{badge_img("foot-badge")}</div>
       </div>
       <div>
