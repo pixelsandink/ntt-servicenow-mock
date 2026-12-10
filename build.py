@@ -505,7 +505,14 @@ def page_home():
     h = read("home.html")
     for k in ORDER:
         h = h.replace(f"<!--PANEL:{k}-->", PANELS[k])
-    h = h.replace("<!--HERO-BADGE-->", badge_img("hero-badge"))
+    h = h.replace("<!--HERO-BADGE-->", f'''<a class="hero-partner" href="#/why-ntt-data">
+        {badge_img("hero-badge")}
+        <span class="hp-text">
+          <span class="hp-kicker">ServiceNow Partner Program</span>
+          <span class="hp-title">The top tier of ServiceNow partnership</span>
+          <span class="hp-link">What it means for you</span>
+        </span>
+      </a>''')
     h = h.replace("<!--PROOF-BADGE-->", PROOF_BADGE)
     h = h.replace("<!--PORTFOLIO-GRID-->", card_grid(SOLUTIONS, filters=True))
     h = h.replace("<!--STORIES-->", story_cards(STORIES))

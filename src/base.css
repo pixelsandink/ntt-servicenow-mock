@@ -93,9 +93,18 @@ h1,h2,h3,h4{font-family:var(--display);font-weight:300;color:var(--navy);text-wr
 .hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:56px;align-items:center}
 .eyebrow{display:inline-flex;align-items:center;gap:10px;font:600 13px/1 var(--body);letter-spacing:.08em;text-transform:uppercase}
 .hero .eyebrow{color:#D7F7D1;background:rgba(98,216,78,.12);border:1px solid rgba(98,216,78,.38);padding:10px 16px 10px 14px;border-radius:var(--r-pill)}
-/* official partner badge above the title; the file carries its own 5% clear margin */
-.hero-badge{display:block;width:160px;height:160px;margin-left:-8px}
-.hero h1{color:#fff;font-size:clamp(54px,7.6vw,108px);line-height:.98;letter-spacing:-.025em;margin:16px 0 28px}
+/* partner panel above the title: official badge plus what it stands for, styled like the portfolio map */
+.hero-partner{display:inline-flex;align-items:center;gap:14px;max-width:100%;padding:8px 28px 8px 8px;border-radius:var(--r-panel);text-decoration:none;color:#fff;background:linear-gradient(180deg,rgba(3,45,66,.94),rgba(3,45,66,.84));border:1px solid rgba(255,255,255,.16);box-shadow:0 20px 56px rgba(0,0,0,.38);transition:border-color .15s}
+.hero-partner:hover{border-color:rgba(98,216,78,.65)}
+.hero-partner:focus-visible{border-radius:var(--r-panel)}
+.hero-badge{display:block;flex:none;width:136px;height:136px}
+.hp-text{display:flex;flex-direction:column;gap:9px;min-width:0}
+.hp-kicker{font:600 12px/1.2 var(--body);letter-spacing:.09em;text-transform:uppercase;color:var(--now-green)}
+.hp-title{font:300 25px/1.14 var(--display);letter-spacing:-.01em;max-width:11.5em}
+.hp-link{display:inline-flex;align-items:center;gap:8px;font:600 14.5px/1.2 var(--body);color:#D7F7D1}
+.hp-link::after{content:"\2192";transition:transform .15s}
+.hero-partner:hover .hp-link::after{transform:translateX(3px)}
+.hero h1{color:#fff;font-size:clamp(54px,7.6vw,108px);line-height:.98;letter-spacing:-.025em;margin:26px 0 28px}
 .hero h1 span{display:block}
 .hero h1 i,.pillar-word i{font-style:normal;color:var(--c)}
 .hero-lede{font-size:clamp(18px,1.6vw,21px);line-height:1.55;color:#D5DEEA;max-width:34em}
@@ -347,7 +356,12 @@ h1,h2,h3,h4{font-family:var(--display);font-weight:300;color:var(--navy);text-wr
   .brand-logo{height:28px}
   .header-cta{display:none}
   .hero{padding:36px 0 120px}
-  .hero-badge{width:128px;height:128px;margin-left:-6px}
+  .hero-partner{display:flex;gap:10px;padding:6px 16px 6px 6px;border-radius:20px}
+  .hero-badge{width:104px;height:104px}
+  .hp-text{gap:7px}
+  .hp-kicker{font-size:11px}
+  .hp-title{font-size:19.5px}
+  .hp-link{font-size:14px}
   .lane{grid-template-columns:minmax(0,1fr);gap:12px}
   .proof-card{grid-template-columns:minmax(0,1fr)}
   .stat{border-left:0;border-top:1px solid var(--line);padding:22px 24px}
