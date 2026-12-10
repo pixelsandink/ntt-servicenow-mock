@@ -1,257 +1,37 @@
 #!/usr/bin/env python3
-"""Builds index.html, the single-file clickable mock, from the parts in src/.
+"""Builds index.html, the single-file clickable mock, from content.py and the parts in src/.
 
 Run:  python3 build.py
-Edit copy in the data below, layout in the template functions, styles in src/*.css.
+Edit copy in content.py, layout in the template functions below, styles in src/*.css.
 """
 from pathlib import Path
 
+from content import (
+    AUDIENCES, BOILERPLATE, CLOSING, COUNTRIES, DELIVERY, ECOSYSTEM, HOOK, INDUSTRIES, ORDER, PAPER, PAPER_SUB,
+    PILLARS, PITCH, PITCH_OPEN, PRODUCT_HEAD, PROMISE, REPORT, RUN, SOL, SOLUTIONS, STORIES,
+)
+
 ROOT = Path(__file__).resolve().parent
 SRC = ROOT / "src"
+VERSION = "v0.4"
 
 
 def read(name):
     return (SRC / name).read_text(encoding="utf-8")
 
 
-# --------------------------------------------------------------------------
-# Content
-# --------------------------------------------------------------------------
-THEMES = {
-    "agile": {
-        "name": "Agile", "var": "var(--agile)", "short": "Change faster",
-        "promise": "Move at the speed your market sets.",
-        "lede": "Change arrives faster than annual plans allow. An agile enterprise turns a new product, policy or acquisition into a working process in weeks.",
-        "fromto": [
-            ("Requests scattered across email, portals and spreadsheets", "One front door for IT, HR and customer requests"),
-            ("New processes wait months for development capacity", "Teams build governed apps themselves on App Engine"),
-            ("Investment plans reviewed once a year", "Portfolio decisions made on live delivery data"),
-            ("Customer issues passed between departments", "Service, field and back-office teams working one case"),
-        ],
-    },
-    "resilient": {
-        "name": "Resilient", "var": "var(--resilient)", "short": "Stay running",
-        "promise": "Stay running when conditions change.",
-        "lede": "Outages, cyber threats and supply shocks test every operating model. A resilient enterprise sees problems coming, absorbs them and recovers fast.",
-        "fromto": [
-            ("Hundreds of alerts and no clear cause", "Events correlated to the business service at risk"),
-            ("Vulnerabilities tracked in spreadsheets", "Remediation prioritised by business impact"),
-            ("Upgrades postponed because they feel risky", "Every release tested and deployed as a managed service"),
-            ("Plant and IT systems monitored separately", "One view across IT and operational technology"),
-        ],
-    },
-    "trusted": {
-        "name": "Trusted", "var": "var(--trusted)", "short": "Govern with confidence",
-        "promise": "Put AI to work with governance built in.",
-        "lede": "AI agents now act across your workflows. A trusted enterprise can show customers, regulators and its own board exactly how they are controlled.",
-        "fromto": [
-            ("AI pilots that nobody has a full list of", "Every model and agent inventoried with a named owner"),
-            ("Compliance evidence gathered by hand before each audit", "Controls monitored continuously, evidence collected as work happens"),
-            ("Supplier risk checked once at onboarding", "Third parties assessed and monitored through their lifecycle"),
-            ("A platform roadmap owned by IT alone", "Priorities agreed with the business and measured after go-live"),
-        ],
-    },
-}
-ORDER = ["agile", "resilient", "trusted"]
+def pillar(key):
+    return PILLARS.get(key, RUN)
 
-PRODUCT_HEAD = ("ServiceNow products we deliver", "Product", "What it does", "What we add")
-SERVICE_HEAD = ("What is included", "Service", "What it covers", "How we work")
 
-SOLUTIONS = [
-    {
-        "slug": "technology-experience", "title": "Technology Experience", "theme": "agile", "also": "operations-excellence",
-        "summary": "Modern IT service delivery that gives you speed, agility and faster time to value.",
-        "lede": "Modern IT service delivery that gives your teams speed, agility and faster time to value.",
-        "chips": ["IT Service Management", "Strategic Portfolio Management", "App Engine"],
-        "outcomes": [
-            ("Faster resolution", "Incidents, requests and changes handled in one place, with AI summaries and suggested fixes for your service desk."),
-            ("Decisions on live data", "Demand, budgets and delivery tracked together, so you fund the work that moves your strategy."),
-            ("Apps without the backlog", "Teams outside IT build governed workflow apps on the platform you already own."),
-        ],
-        "head": PRODUCT_HEAD,
-        "rows": [
-            ("IT Service Management", "Incident, problem, change and request management, with a service portal and virtual agent.", "Process design based on proven practice, migration from legacy tools and service desk onboarding."),
-            ("Strategic Portfolio Management", "Aligns demand, projects, products and resources to your strategic goals.", "A portfolio operating model, planning cadences and executive reporting."),
-            ("App Engine", "Low-code tools for building custom workflow apps on the Now Platform.", "A governed citizen-development model, reusable components and a centre of excellence."),
-        ],
-    },
-    {
-        "slug": "employee-experience", "title": "Employee Experience", "theme": "agile", "also": "intelligent-automation",
-        "summary": "Nimble, connected workplaces, from a new starter's first day to everyday requests.",
-        "lede": "Nimble, connected workplaces, from a new starter's first day to everyday requests.",
-        "chips": ["HR Service Delivery", "Workplace Service Delivery", "Employee Center"],
-        "outcomes": [
-            ("One place to get help", "Employees find answers and raise requests across HR, IT, facilities and legal from a single portal."),
-            ("Journeys in place of tickets", "Onboarding, moves and leave run as joined-up journeys across departments."),
-            ("More time for people", "Routine HR cases are resolved by automation and self-service, so your HR team can focus on the conversations that need them."),
-        ],
-        "head": PRODUCT_HEAD,
-        "rows": [
-            ("HR Service Delivery", "Case and knowledge management, employee journeys and lifecycle events for HR.", "HR process design, integration with SAP SuccessFactors and other HR systems, and change management."),
-            ("Workplace Service Delivery", "Desk and room booking, visitor management and workplace requests.", "Policies set up for hybrid working and integration with building systems."),
-            ("Employee Center", "A single portal for services, knowledge and communications across departments.", "Content design, branding and search tuning so people find what they need first time."),
-        ],
-    },
-    {
-        "slug": "customer-experience", "title": "Customer Experience", "theme": "agile", "also": "intelligent-automation",
-        "summary": "Customer service that is efficient, connected and automated, shaped by industry know-how.",
-        "lede": "Customer service that is efficient, connected and automated, shaped by experience in your industry.",
-        "chips": ["Customer Service Management", "Field Service Management", "Sales and Order Management"],
-        "outcomes": [
-            ("Issues fixed at the source", "Customer service connects to the operations, engineering and field teams who resolve the root cause."),
-            ("Right engineer, first visit", "Field work is scheduled around skills, parts and location."),
-            ("Quote to cash on one platform", "Orders move from quote to fulfilment without rekeying between systems."),
-        ],
-        "head": PRODUCT_HEAD,
-        "rows": [
-            ("Customer Service Management", "Omnichannel case management, self-service and proactive service operations.", "Service model design, knowledge and portal content, and integration with your CRM and ERP."),
-            ("Field Service Management", "Work order scheduling, dispatch and mobile tools for field technicians.", "Scheduling rules, mobile rollout and parts integration with your ERP."),
-            ("Sales and Order Management", "Lead-to-cash workflows, including configure, price, quote and order orchestration.", "Order process design and integration with pricing, billing and fulfilment systems."),
-        ],
-    },
-    {
-        "slug": "operations-excellence", "title": "Operations Excellence", "theme": "resilient", "also": "technology-experience",
-        "summary": "Service-aware operations that modernise the back office and prevent outages.",
-        "lede": "Service-aware operations that modernise the back office, break down silos and prevent outages.",
-        "chips": ["IT Operations Management", "IT Asset Management", "CMDB and Service Mapping"],
-        "outcomes": [
-            ("See every dependency", "A trusted configuration database shows which infrastructure supports which business service."),
-            ("Fewer, shorter outages", "Events are correlated into a handful of actionable alerts, and known fixes run automatically."),
-            ("Control of assets and cost", "Hardware, software and cloud assets are tracked from request to retirement."),
-        ],
-        "head": PRODUCT_HEAD,
-        "rows": [
-            ("IT Operations Management", "Discovery, service mapping, event management and AIOps.", "Advanced ITOM architecture, monitoring-tool integration and automated remediation playbooks."),
-            ("IT Asset Management", "Hardware, software and cloud asset lifecycle, plus licence compliance.", "Asset processes, a licence position baseline and integration with procurement."),
-            ("CMDB and Service Mapping", "A single configuration record of your services and what they depend on.", "A data model aligned to the Common Service Data Model, with health dashboards and governance."),
-        ],
-    },
-    {
-        "slug": "security-operations", "title": "Security Operations", "theme": "resilient", "also": "risk-and-compliance",
-        "summary": "Threats and vulnerabilities ranked by business impact and resolved from one queue.",
-        "lede": "Threats and vulnerabilities ranked by business impact and resolved from one queue.",
-        "chips": ["Security Incident Response", "Vulnerability Response", "Operational Technology Management"],
-        "outcomes": [
-            ("Respond in minutes", "Security incidents are triaged with playbooks and automation, with IT and security working the same record."),
-            ("Patch what matters first", "Vulnerabilities are prioritised by the business services they put at risk."),
-            ("Protect the plant floor", "Operational technology gets the same visibility and response as IT."),
-        ],
-        "head": PRODUCT_HEAD,
-        "rows": [
-            ("Security Incident Response", "Triage, playbooks and automated response for security incidents.", "Integration with your SIEM and endpoint tools, and playbooks written with your security team."),
-            ("Vulnerability Response", "Imports scanner findings and prioritises remediation by asset and service criticality.", "Scanner integration, risk scoring rules and remediation workflows agreed with IT owners."),
-            ("Operational Technology Management", "Inventory, vulnerability and incident management for OT environments.", "OT discovery design and plant-level operating procedures, drawing on our manufacturing experience."),
-        ],
-    },
-    {
-        "slug": "managed-services", "title": "Managed Services", "theme": "resilient", "also": "advisory-and-adoption",
-        "summary": "We run, maintain and upgrade your platform so every new release lands safely.",
-        "lede": "We run, maintain and upgrade your ServiceNow platform so every new release lands safely.",
-        "chips": ["Platform operations", "Release upgrades", "Continuous improvement"],
-        "outcomes": [
-            ("A platform that stays current", "ServiceNow ships two family releases a year. We plan, test and deploy each one for you."),
-            ("Predictable operations", "Day-to-day administration, monitoring and support under agreed service levels."),
-            ("Steady improvement", "A managed backlog of enhancements, prioritised with your product owners."),
-        ],
-        "head": SERVICE_HEAD,
-        "rows": [
-            ("Platform operations", "Administration, monitoring, instance health and user support.", "A named service manager and a global team following the sun."),
-            ("Release upgrades", "Impact analysis, regression testing and deployment for each ServiceNow family release.", "Automated test packs built once and reused at every upgrade."),
-            ("Continuous improvement", "An enhancement backlog, roadmap reviews and adoption reporting.", "Regular reviews with your product owners to agree what ships next."),
-        ],
-    },
-    {
-        "slug": "intelligent-automation", "title": "Intelligent Automation", "theme": "trusted", "also": "technology-experience",
-        "summary": "AI agents and end-to-end automation, with governance in place from day one.",
-        "lede": "AI agents and end-to-end automation, with governance in place from day one.",
-        "chips": ["Now Assist", "AI Agents", "AI Control Tower"],
-        "outcomes": [
-            ("AI where work happens", "Summaries, suggested resolutions and drafted content inside the workflows your teams already use."),
-            ("Agents that finish the job", "AI agents plan and complete multi-step tasks across systems, with people approving what matters."),
-            ("Every agent accounted for", "One inventory of AI models and agents, with owners, policies and performance in view."),
-        ],
-        "head": PRODUCT_HEAD,
-        "rows": [
-            ("Now Assist", "Generative AI skills built into ServiceNow workflows: summarise, draft, search and resolve.", "Use-case selection, data readiness checks and adoption measurement."),
-            ("AI Agents", "Autonomous agents that work across ServiceNow and connected systems to complete tasks.", "Agent design, guardrails, testing and human approval points."),
-            ("AI Control Tower", "A central place to govern, manage and measure AI models, agents and workflows, including third-party AI.", "An AI governance framework, risk classification and regulatory mapping."),
-        ],
-    },
-    {
-        "slug": "risk-and-compliance", "title": "Risk and Compliance", "theme": "trusted", "also": "security-operations",
-        "summary": "Controls tested continuously, with risk visible to the people accountable for it.",
-        "lede": "Controls tested continuously, with risk visible to the people accountable for it.",
-        "chips": ["Integrated Risk Management", "Third-Party Risk Management", "Business Continuity Management"],
-        "outcomes": [
-            ("One view of risk", "Risks, controls, policies and issues sit in a single register, linked to the services they affect."),
-            ("Evidence on demand", "Controls are monitored continuously, and audit evidence is collected as work happens."),
-            ("Suppliers you can stand behind", "Third parties are assessed, tiered and monitored through their lifecycle."),
-        ],
-        "head": PRODUCT_HEAD,
-        "rows": [
-            ("Integrated Risk Management", "Policy and compliance, risk and audit management, with continuous control monitoring.", "Control framework mapping, for example ISO 27001, DORA and NIS2, and risk reporting for your board."),
-            ("Third-Party Risk Management", "Supplier assessments, tiering and issue tracking across the vendor lifecycle.", "Assessment questionnaires, supplier onboarding flows and integration with procurement."),
-            ("Business Continuity Management", "Business impact analysis, continuity plans and crisis exercises.", "Impact analysis workshops, and plans tied to the services in your CMDB."),
-        ],
-    },
-    {
-        "slug": "advisory-and-adoption", "title": "Advisory and Adoption", "theme": "trusted", "also": "managed-services",
-        "summary": "A roadmap tied to your business goals, and people who know how to use what you build.",
-        "lede": "A roadmap tied to your business goals, and people who know how to use what you build.",
-        "chips": ["Strategy and roadmap", "Value realisation", "Training and adoption"],
-        "outcomes": [
-            ("A roadmap you can fund", "Priorities sequenced by value, with the business case to back them."),
-            ("Value you can evidence", "Benefits defined up front and measured after go-live."),
-            ("People ready on day one", "Role-based training and change support, so new ways of working stick."),
-        ],
-        "head": SERVICE_HEAD,
-        "rows": [
-            ("Strategy and roadmap", "A platform assessment, target operating model and sequenced roadmap.", "Workshops with business and IT leaders, starting from your goals."),
-            ("Value realisation", "Benefit baselines, KPIs and tracking after each release.", "A value dashboard on the platform, reviewed with your sponsors."),
-            ("Training and adoption", "Role-based training, communications and champion networks.", "Training built around your configured processes, delivered where your people are."),
-        ],
-    },
-]
-SOL = {s["slug"]: s for s in SOLUTIONS}
+def lower_first(text):
+    """Lower-case the first letter unless the first word is an acronym (AI, IT)."""
+    return text if text[1:2].isupper() else text[0].lower() + text[1:]
 
-STORIES = [
-    {"slug": "novavax", "industry": "Life sciences", "c": "var(--trusted)",
-     "title": "Novavax boosts efficiency and productivity with ServiceNow",
-     "fact": "Novavax upgraded its ServiceNow IT Service Management platform with NTT DATA.",
-     "products": ["IT Service Management"], "related": ["technology-experience", "managed-services"]},
-    {"slug": "cary-north-carolina", "industry": "Public sector", "c": "var(--agile)",
-     "title": "Cary, North Carolina innovates IT operations with ServiceNow",
-     "fact": "Cary, North Carolina deployed ServiceNow IT Service Management, IT Operations Management and hardware asset management with NTT DATA.",
-     "products": ["IT Service Management", "IT Operations Management", "Hardware Asset Management"], "related": ["technology-experience", "operations-excellence"]},
-    {"slug": "energy-it-operations", "industry": "Energy", "c": "var(--resilient)",
-     "title": "Major energy organisation optimises IT operations with ServiceNow",
-     "fact": "A major energy sector organisation worked with NTT DATA to optimise productivity, cost, security and resilience.",
-     "products": [], "related": ["operations-excellence", "security-operations"]},
-]
 
-INDUSTRIES = [
-    ("Manufacturing", "Connect the plant floor to IT, with operational technology, field service and supplier quality in one flow.", ["security-operations", "customer-experience"]),
-    ("Automotive", "Manage dealer, supplier and warranty service across a global network.", ["customer-experience", "risk-and-compliance"]),
-    ("Life Sciences", "Run validated workflows with audit-ready evidence for regulated environments.", ["risk-and-compliance", "technology-experience"]),
-    ("Healthcare", "Give clinical teams time back by automating service requests, onboarding and equipment management.", ["employee-experience", "operations-excellence"]),
-    ("Banking and Financial Services", "Meet operational resilience rules such as DORA, with service your customers notice.", ["risk-and-compliance", "customer-experience"]),
-    ("Insurance", "Move claims and policy servicing forward without manual hand-offs.", ["customer-experience", "intelligent-automation"]),
-    ("Energy and Utilities", "Keep critical infrastructure running, and field crews safe and informed.", ["operations-excellence", "security-operations"]),
-    ("Public Sector", "Offer citizen and employee services that are simple to use and cost less to run.", ["technology-experience", "employee-experience"]),
-    ("Retail and Consumer Goods", "Keep stores, sites and supply chains trading through seasonal peaks.", ["operations-excellence", "customer-experience"]),
-    ("Telco, Media and Technology", "Run order-to-assurance on one platform, from quote to network operations.", ["customer-experience", "operations-excellence"]),
-    ("Travel, Transport and Logistics", "Handle disruption faster across operations, crews and customers.", ["operations-excellence", "customer-experience"]),
-]
-
-DELIVERY = [
-    ("Advise", "Assess where you are, define the value case and agree a roadmap."),
-    ("Implement", "Design, configure, integrate and test, in releases your teams can absorb."),
-    ("Run", "Operate, support and upgrade the platform as a managed service."),
-    ("Adopt", "Train people, measure usage and benefits, and keep improving."),
-]
-
-REPORT = "NTT DATA ServiceNow Insights and Vision Report 2026/27"
-COUNTRIES = ["United Kingdom", "Germany", "Netherlands", "Belgium", "Denmark", "United States", "Japan", "Other"]
+def name_html(key):
+    """Pillar name with a quiet "Always" and a coloured full stop."""
+    return f'<span class="alw">Always</span> {PILLARS[key]["word"]}<i>.</i>'
 
 
 # --------------------------------------------------------------------------
@@ -269,7 +49,7 @@ def crumbs(items):
     return f'<nav aria-label="Breadcrumb"><ol class="crumbs">{lis}</ol></nav>'
 
 
-def cta_dark(primary=("Talk to an expert", "contact"), secondary=("Book a value workshop", "workshop")):
+def cta_dark(primary=("Talk to an expert", "contact"), secondary=("Three ways to start", "get-started")):
     out = f'<a class="btn btn-sun arrow" href="#/{primary[1]}">{primary[0]}</a>'
     if secondary:
         out += f'<a class="btn btn-ghost" href="#/{secondary[1]}">{secondary[0]}</a>'
@@ -296,32 +76,35 @@ def phero(crumb, h1, lede, kicker="", ctas="", aside="", c="var(--sky)", cls="",
 </section>'''
 
 
-def tag(theme):
-    t = THEMES[theme]
-    return f'<span class="tag" style="--c:{t["var"]}">{t["name"]}</span>'
+def tag(key, prefix=""):
+    p = pillar(key)
+    return f'<span class="tag" style="--c:{p["var"]}">{prefix}{p["name"]}</span>'
 
 
 def card(s):
-    t = THEMES[s["theme"]]
+    p = pillar(s["pillar"])
     chips = "".join(f"<li>{c}</li>" for c in s["chips"])
-    return f'''<article class="card" data-theme="{s["theme"]}" style="--c:{t["var"]}">
-        {tag(s["theme"])}
-        <h3><a href="#/portfolio/{s["slug"]}">{s["title"]}</a></h3>
+    return f'''<article class="card" data-theme="{s["pillar"]}" style="--c:{p["var"]}">
+        {tag(s["pillar"])}
+        <h3><a href="#/foundation/{s["slug"]}">{s["title"]}</a></h3>
         <p>{s["summary"]}</p>
         <ul>{chips}</ul>
       </article>'''
+
+
+def filter_buttons(all_label, group_label):
+    return f'<div class="filters" role="group" aria-label="{group_label}"><button type="button" data-filter="all" aria-pressed="true">{all_label}</button>' + "".join(
+        f'<button type="button" data-filter="{k}" aria-pressed="false" style="--c:{PILLARS[k]["var"]}">{PILLARS[k]["name"]}</button>'
+        for k in ORDER
+    ) + "</div>"
 
 
 def card_grid(solutions, filters=False):
     cards = "\n      ".join(card(s) for s in solutions)
     if not filters:
         return f'<div class="cards">\n      {cards}\n    </div>'
-    buttons = '<button type="button" data-filter="all" aria-pressed="true">All solutions</button>' + "".join(
-        f'<button type="button" data-filter="{k}" aria-pressed="false" style="--c:{THEMES[k]["var"]}">{THEMES[k]["name"]}</button>'
-        for k in ORDER
-    )
     return f'''<div class="filter-scope">
-    <div class="filters" role="group" aria-label="Filter solutions by theme">{buttons}</div>
+    {filter_buttons("Everything", "Filter by pillar")}
     <div class="cards" aria-live="polite">
       {cards}
     </div>
@@ -330,7 +113,7 @@ def card_grid(solutions, filters=False):
 
 def story_cards(stories, flush=False):
     items = "".join(
-        f'''<article class="story" style="--c:{s["c"]}">
+        f'''<article class="story" style="--c:{PILLARS[s["pillar"]]["var"]}">
         <div class="story-img"><span>{s["industry"]}</span></div>
         <div class="story-body">
           <h3><a href="#/customer-stories/{s["slug"]}">{s["title"]}</a></h3>
@@ -339,21 +122,22 @@ def story_cards(stories, flush=False):
       </article>'''
         for s in stories
     )
-    return f'<div class="stories{" flush" if flush else ""}">{items}</div>'
+    cls = "stories flush" if flush else "stories"
+    return f'<div class="{cls}">{items}</div>'
 
 
-def delivery(intro="The same four stages apply to every solution in the portfolio, so you can start small and add to it."):
+def delivery(intro="One team from the first assessment to day-to-day operation, so what we design is what we are prepared to run."):
     steps = "".join(f"<li><h3>{n}</h3><p>{d}</p></li>" for n, d in DELIVERY)
     return f'''<section class="section delivery">
   <div class="wrap">
     <div class="section-head">
       <div>
-        <p class="kicker"><span class="now-dot" aria-hidden="true"></span>Delivered by NTT DATA</p>
-        <h2>From first idea to a platform your people use.</h2>
+        <p class="kicker"><span class="now-dot" aria-hidden="true"></span>Designed, built and run by NTT DATA</p>
+        <h2>We design it, build it and run it.</h2>
       </div>
       <p>{intro}</p>
     </div>
-    <ol class="track">{steps}</ol>
+    <ol class="track three">{steps}</ol>
   </div>
 </section>'''
 
@@ -373,20 +157,17 @@ def badge_img(cls="badge-img", alt="ServiceNow Global Elite Partner"):
 
 PROOF_BADGE = f'''<div class="proof-badge">
         {badge_img()}
-        <p>The highest segment in the ServiceNow Partner Program, held for consulting, implementation and resale.</p>
+        <p>One foundation, an ecosystem already integrated, and a team that runs it as well as builds it.</p>
       </div>'''
 
 
-def proof_card(show_notes=False):
-    notes = ""
-    if show_notes:
-        notes = f'<div class="proof-note">{note("tier and figures as on the homepage. Confirm with the client.")}</div>'
+def proof_card():
     return f'''<div class="proof-card">
       {PROOF_BADGE}
       <div class="stat"><b>500+</b><span>active ServiceNow clients</span></div>
       <div class="stat"><b>1,400+</b><span>ServiceNow practitioners</span></div>
       <div class="stat"><b>50</b><span>countries serviced</span></div>
-    </div>{notes}'''
+    </div>'''
 
 
 def proof_section():
@@ -398,7 +179,7 @@ def proof_section():
 </section>'''
 
 
-def cta_band(title, text, primary=("Talk to an expert", "contact"), secondary=("Book a value workshop", "workshop"), wrap_section=True, extra=""):
+def cta_band(title, text, primary=("Talk to an expert", "contact"), secondary=("Three ways to start", "get-started"), wrap_section=True, extra=""):
     sec = f'<a class="btn btn-ghost" href="#/{secondary[1]}">{secondary[0]}</a>' if secondary else ""
     band = f'''<div class="band">
       <div>
@@ -413,30 +194,40 @@ def cta_band(title, text, primary=("Talk to an expert", "contact"), secondary=("
     return f'<section class="section tight"><div class="wrap">{band}</div></section>'
 
 
-def report_band():
+COVER = '<div class="cover" aria-hidden="true"><b>NTT DATA</b><span>' + "<br>".join(f'{PILLARS[k]["name"]}.' for k in ORDER) + "</span></div>"
+INSIDE = '''<ul class="inside">
+            <li>Why the enterprise can't pause, and what that asks of operations</li>
+            <li>The three pillars that keep it running, connected and resilient</li>
+            <li>One foundation, built once and tuned for your industry</li>
+          </ul>'''
+PAPER_NOTE = "the practice paper is in progress. Title, cover and contents are placeholders drawn from the messaging grid."
+
+
+def paper_band():
     return f'''<section class="section tight mist">
   <div class="wrap">
     <div class="band report">
-      <div class="cover" aria-hidden="true"><b>NTT DATA</b><span>ServiceNow Insights and Vision Report 2026/27</span></div>
+      {COVER}
       <div>
-        <p class="kicker">Insights</p>
-        <h3>See where ServiceNow customers are investing next.</h3>
-        <p>The {REPORT} sets out the priorities shaping platform roadmaps this year.</p>
+        <p class="kicker">The practice paper</p>
+        <h3>{HOOK} {PROMISE}</h3>
+        <p>How NTT DATA builds an enterprise that is always on, always connected and always resilient.</p>
       </div>
-      <div class="band-cta"><a class="btn btn-sun arrow" href="#/insights/insights-and-vision-report">Get the report</a></div>
+      <div class="band-cta"><a class="btn btn-sun arrow" href="#/insights/practice-paper">Get the paper</a></div>
     </div>
   </div>
 </section>'''
 
 
-def interest_options(selected=""):
-    opts = ["The whole ServiceNow portfolio"] + [f'{THEMES[k]["name"]}: {THEMES[k]["short"].lower()}' for k in ORDER] + [s["title"] for s in SOLUTIONS] + ["ServiceNow alongside SAP"]
-    return "".join(f'<option{" selected" if o == selected else ""}>{o}</option>' for o in opts)
+def interest_options():
+    opts = ["The whole foundation"] + [f'{PILLARS[k]["name"]}: {lower_first(PILLARS[k]["theme"])}' for k in ORDER] + [s["title"] for s in SOLUTIONS]
+    return "".join(f"<option>{o}</option>" for o in opts)
 
 
 def form(prefix, title, intro, submit, thanks="", next_route="", flat=False, message=False, extra="", note_text=""):
     def text(fid, label, name, typ, auto, err, full=False):
-        return f'''<div class="field{" full" if full else ""}">
+        cls = "field full" if full else "field"
+        return f'''<div class="{cls}">
             <label for="{prefix}-{fid}">{label}</label>
             <input id="{prefix}-{fid}" name="{name}" type="{typ}" autocomplete="{auto}" required data-err="{err}">
             <span class="err" id="{prefix}-{fid}-err" role="alert"></span>
@@ -449,8 +240,9 @@ def form(prefix, title, intro, submit, thanks="", next_route="", flat=False, mes
             <textarea id="{prefix}-message" name="message"></textarea>
           </div>'''
     nxt = f' data-next="{next_route}"' if next_route else ""
+    cls = "form flat" if flat else "form"
     n = note_text or "form shown for layout. In build it becomes a HubSpot form using the client's fields, lists and privacy wording."
-    return f'''<div class="form{" flat" if flat else ""}">
+    return f'''<div class="{cls}">
       <form data-form="{prefix}"{nxt} data-thanks="{thanks}" novalidate>
         <h3>{title}</h3>
         <p>{intro}</p>
@@ -463,15 +255,15 @@ def form(prefix, title, intro, submit, thanks="", next_route="", flat=False, mes
             <label for="{prefix}-country">Country</label>
             <select id="{prefix}-country" name="country" autocomplete="country-name">{countries}</select>
           </div>
+          {extra}
           <div class="field full">
             <label for="{prefix}-interest">I am most interested in</label>
             <select id="{prefix}-interest" name="interest">{interest_options()}</select>
           </div>
-          {extra}
           {msg}
           <label class="consent" for="{prefix}-consent">
             <input id="{prefix}-consent" name="consent" type="checkbox">
-            <span>I would like to hear from NTT DATA Business Solutions about ServiceNow services and events. You can unsubscribe at any time.</span>
+            <span>I would like to hear from NTT DATA about ServiceNow services and events. You can unsubscribe at any time.</span>
           </label>
         </div>
         <button class="btn btn-primary arrow" type="submit">{submit}</button>
@@ -490,151 +282,535 @@ def view(route, title, template, section, body, hidden=True):
 
 
 PANELS = {k: read(f"panel-{k}.html") for k in ORDER}
+PANEL_NOTE = note("illustrative UI drawn for the mock. Not a product screenshot.")
 
 
-def panel(theme):
-    return f'''<div class="pillar-visual" style="--c:{THEMES[theme]["var"]}">
-      {PANELS[theme]}
+def panel(key):
+    return f'''<div class="pillar-visual" style="--c:{PILLARS[key]["var"]}">
+      {PANELS[key]}
     </div>'''
+
+
+def stack_chips(key):
+    return "".join(f"<span>{x}</span>" for x in PILLARS[key]["stack"])
+
+
+def role_tabs():
+    """Home page: the audience grid as tabs. One role at a time, all three pillars."""
+    tabs, panels = "", ""
+    for i, (label, rid, worry, entry, says) in enumerate(AUDIENCES):
+        sel = "true" if i == 0 else "false"
+        tabindex = "0" if i == 0 else "-1"
+        hidden = "" if i == 0 else " hidden"
+        tabs += f'<button type="button" role="tab" id="role-tab-{rid}" aria-controls="role-panel-{rid}" aria-selected="{sel}" tabindex="{tabindex}">{label}</button>'
+        rows = ""
+        for k in ORDER:
+            p = PILLARS[k]
+            badge = '<em class="entry-badge">Start here</em>' if k == entry else ""
+            cls = ' class="entry"' if k == entry else ""
+            rows += f'''<li{cls} style="--c:{p["var"]}">
+            {tag(k)}{badge}
+            <p>{says[k]}</p>
+            <a class="link-arrow" href="#/{p["route"]}">Explore {p["name"]}</a>
+          </li>'''
+        panels += f'''<div class="role-panel" role="tabpanel" id="role-panel-{rid}" aria-labelledby="role-tab-{rid}" tabindex="0"{hidden}>
+        <div class="role-worry"><span class="lbl">What keeps you up</span><p>{worry}</p></div>
+        <ul class="says">{rows}</ul>
+      </div>'''
+    return f'''<div class="roles" data-tabs>
+      <div class="role-tabs" role="tablist" aria-label="Choose your role">{tabs}</div>
+      {panels}
+    </div>'''
+
+
+def connects():
+    items = "".join(
+        f'<li style="--c:{PILLARS[k]["var"]}">{tag(k)}<p>{PILLARS[k]["expand"]}</p></li>' for k in ORDER
+    )
+    return f'<ul class="connects" aria-label="How the three pillars connect">{items}</ul>'
+
+
+def eco():
+    return '<ul class="eco" aria-label="Ecosystem already integrated">' + "".join(f"<li>{e}</li>" for e in ECOSYSTEM) + "</ul>"
 
 
 # --------------------------------------------------------------------------
 # Pages
 # --------------------------------------------------------------------------
 def page_home():
-    h = read("home.html")
-    for k in ORDER:
-        h = h.replace(f"<!--PANEL:{k}-->", PANELS[k])
-    h = h.replace("<!--HERO-BADGE-->", f'''<a class="hero-partner" href="#/why-ntt-data">
+    h1 = "".join(f'<span style="--c:{PILLARS[k]["var"]}">{name_html(k)}</span> ' for k in ORDER).strip()
+    cols = "".join(
+        f'''<a class="col" href="#/{PILLARS[k]["route"]}" style="--c:{PILLARS[k]["var"]}">
+          <span class="col-num">{PILLARS[k]["num"]}</span>
+          <span class="col-name"><small>Always </small>{PILLARS[k]["word"]}<i>.</i></span>
+          <span class="col-theme">{PILLARS[k]["theme"]}</span>
+          <span class="col-verbs">{"".join(f'<span class="chip">{v}</span>' for v in PILLARS[k]["verbs"])}</span>
+        </a>'''
+        for k in ORDER
+    )
+    hero = f'''
+<!-- ============ HERO ============ -->
+<section class="hero" aria-labelledby="hero-title">
+  <canvas id="flow" aria-hidden="true"></canvas>
+  <div class="wrap hero-grid">
+    <div>
+      <a class="hero-partner" href="#/why-ntt-data">
         {badge_img("hero-badge")}
         <span class="hp-text">
           <span class="hp-kicker">ServiceNow Partner Program</span>
           <span class="hp-title">The top tier of ServiceNow partnership</span>
           <span class="hp-link">What it means for you</span>
         </span>
-      </a>''')
-    h = h.replace("<!--PROOF-BADGE-->", PROOF_BADGE)
-    h = h.replace("<!--PORTFOLIO-GRID-->", card_grid(SOLUTIONS, filters=True))
-    h = h.replace("<!--STORIES-->", story_cards(STORIES))
-    h = h.replace("<!--REPORT-FORM-->", form("home", "Get the report", "Tell us where to send it. It takes less than a minute.", "Send me the report", next_route="insights/thank-you"))
-    assert "<!--" not in h.replace("<!-- =", ""), "unreplaced token in home"
-    return view("home", "Home", "Homepage", "", h, hidden=False)
+      </a>
+      <h1 id="hero-title">{h1}</h1>
+      <p class="hero-hook">{HOOK} <strong>{PROMISE}</strong></p>
+      <p class="hero-lede">{PITCH}</p>
+      <div class="hero-cta">
+        <a class="btn btn-sun arrow" href="#/home:pillars">See the three pillars</a>
+        <button type="button" class="btn btn-ghost play" data-mock="Mock: on the live site this plays the 30-second film.">Watch the 30-second film</button>
+      </div>
+    </div>
+
+    <div class="map" role="group" aria-label="Three pillars on one ServiceNow foundation">
+      <div class="map-head">
+        <b><span class="now-dot" aria-hidden="true"></span>Three pillars, one foundation</b>
+        <span>Select a pillar</span>
+      </div>
+      <div class="cols">{cols}</div>
+      <div class="base"><b>One foundation on ServiceNow</b><span>Built once, tuned for every industry</span></div>
+      <div class="house-foot"><b>Designed, built and run by NTT DATA</b><span>with Armis, Veza and Moveworks</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROOF ============ -->
+<section class="proof" aria-label="Partnership at a glance">
+  <div class="wrap">
+    {proof_card()}
+    <div class="proof-note">
+      {note("copy on this site is drawn from the messaging grid (first draft, 8 Dec 2026). Open question there: keep this umbrella line, or move to &quot;The Resilient Enterprise: Smarter. Simpler. Stronger.&quot;")}
+      {note("the film button stands in for the 30-second sizzle (v01, 16 Nov 2026).")}
+      {note("figures are from nttdata.com (group level, Dec 2026). Confirm the numbers the practice wants to use.")}
+    </div>
+  </div>
+</section>'''
+
+    intro = f'''
+<!-- ============ THE TENSION ============ -->
+<section class="intro" id="pillars" aria-labelledby="tension-title">
+  <div class="wrap section-head" style="margin-bottom:0">
+    <div>
+      <p class="kicker">{HOOK}</p>
+      <h2 id="tension-title">{PITCH_OPEN}</h2>
+    </div>
+    <div>
+      <p>{PROMISE} Three pillars hold up an enterprise that never has to pause. Each one answers a question you are already asking: will it keep running, will my people get work done, and will it hold under pressure?</p>
+      <p style="margin-top:14px">{note("pillar order follows the sizzle (On, Connected, Resilient). The grid asks whether Connected should lead.")}</p>
+    </div>
+  </div>
+</section>'''
+
+    bands = ""
+    for i, k in enumerate(ORDER):
+        p = PILLARS[k]
+        cls = "pillar alt flip" if i == 1 else "pillar"
+        ticks = "".join(f"<li><span><b>{a}.</b> {b}</span></li>" for a, b in p["ticks"])
+        bands += f'''
+<!-- ============ {p["name"].upper()} ============ -->
+<section class="{cls}" id="p-{k}" style="--c:{p["var"]}" aria-labelledby="p-{k}-title">
+  <div class="wrap pillar-grid">
+    <div class="pillar-copy">
+      <p class="pillar-num"><b>{p["num"]}</b>{p["theme"]}</p>
+      <h2 class="pillar-word" id="p-{k}-title">{name_html(k)}</h2>
+      <h3>{p["headline"]}</h3>
+      <p class="pillar-q">{p["provoke"]}</p>
+      <p>{p["problem"]} We deliver {lower_first(p["deliver"])}</p>
+      <ul class="ticks">{ticks}</ul>
+      <p class="value"><b>Business value</b>{p["value"]}</p>
+      <div class="products">
+        <span class="lbl">ServiceNow and partner stack</span>
+        {stack_chips(k)}
+      </div>
+      <a class="link-arrow" href="#/{p["route"]}">Explore {p["name"]}</a>
+    </div>
+    <div class="pillar-visual">
+      {PANELS[k]}
+      <p class="visual-note">{PANEL_NOTE}</p>
+    </div>
+  </div>
+</section>'''
+
+    foundation = f'''
+<!-- ============ ONE FOUNDATION ============ -->
+<section class="section portfolio" id="foundation" aria-labelledby="foundation-title">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="kicker">One foundation</p>
+        <h2 id="foundation-title">One foundation on ServiceNow. Built once, tuned for every industry.</h2>
+      </div>
+      <div>
+        <p>Designed, built and run by NTT DATA, with an ecosystem already integrated.</p>
+        {eco()}
+      </div>
+    </div>
+    <p class="lbl">Each pillar makes the others stronger</p>
+    {connects()}
+    {card_grid(SOLUTIONS, filters=True)}
+    <p style="margin-top:22px">{note("which ServiceNow products and partners are named externally per pillar is an open question in the grid. Solution pages are draft.")}</p>
+  </div>
+</section>'''
+
+    ind_cards = "".join(
+        f'<li style="--c:{PILLARS[k]["var"]}">{tag(k)}<h3>{name}</h3><p>{line}</p></li>' for name, k, line in INDUSTRIES
+    )
+    industries = f'''
+<!-- ============ TUNED FOR EVERY INDUSTRY ============ -->
+<section class="section" id="industries" aria-labelledby="industries-title">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="kicker">Tuned for every industry</p>
+        <h2 id="industries-title">Built once. Tuned for yours.</h2>
+      </div>
+      <p>The same foundation, led by the pillar that matters most in your sector.</p>
+    </div>
+    <ul class="ind-grid">
+      {ind_cards}
+      <li class="more"><h3>Not listed?</h3><p>Tell us your sector and we will show you how the foundation is tuned for it.</p><a class="link-arrow" href="#/contact">Talk to an expert</a></li>
+    </ul>
+    <p style="margin-top:26px"><a class="link-arrow" href="#/industries">See all industries</a></p>
+    <p style="margin-top:14px">{note("the 11 sectors are those in the sizzle. The practice's focus industries also include airlines, energy and utilities, and public sector. Align before publishing.")}</p>
+  </div>
+</section>'''
+
+    roles = f'''
+<!-- ============ FOR YOUR ROLE ============ -->
+<section class="section mist" id="roles" aria-labelledby="roles-title">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="kicker">For your role</p>
+        <h2 id="roles-title">The same three pillars, in the words that matter to you.</h2>
+      </div>
+      <p>Choose your role to see where most people in your seat start, and what each pillar means for you.</p>
+    </div>
+    {role_tabs()}
+  </div>
+</section>'''
+
+    elite = f'''
+<!-- ============ GLOBAL ELITE ============ -->
+<section class="section elite" id="partner" aria-labelledby="partner-title">
+  <div class="wrap elite-grid">
+    <div>
+      <p class="kicker"><span class="now-dot" aria-hidden="true"></span>Why NTT DATA</p>
+      <h2 id="partner-title">Global <em>Elite</em>. The top tier of ServiceNow partnership.</h2>
+      <p class="elite-lede">ServiceNow groups its partners into five segments. Global Elite is the highest, reserved for partners with proven scale, certified skills and customer results in every region.</p>
+      <ol class="ladder" aria-label="ServiceNow partner segments, lowest to highest">
+        <li style="--i:1">Registered</li>
+        <li style="--i:2">Select</li>
+        <li style="--i:3">Premier</li>
+        <li style="--i:4">Elite</li>
+        <li style="--i:5" class="top">Global Elite</li>
+      </ol>
+      <p class="ladder-cap">NTT DATA sits in the top segment.</p>
+      <p style="margin-top:12px">{note("segment names need checking against the current ServiceNow Partner Program guide.")}</p>
+      <p style="margin-top:30px"><a class="btn btn-ghost arrow" href="#/why-ntt-data">Why NTT DATA</a></p>
+    </div>
+    <ul class="points">
+      <li>
+        <h3>One foundation, already integrated</h3>
+        <p>ServiceNow, Armis, Veza and Moveworks come together in one foundation, so you are not the first to connect them.</p>
+      </li>
+      <li>
+        <h3>We run it as well as build it</h3>
+        <p>NTT DATA designs, builds and operates the foundation, and is scaling the ServiceNow AI Platform across its own global operations as a lighthouse customer.</p>
+      </li>
+      <li>
+        <h3>Strategic AI delivery partner</h3>
+        <p>In November 2025 ServiceNow named NTT DATA a strategic AI delivery partner, in a multi-year initiative across industries and regions.</p>
+      </li>
+      <li>
+        <h3>One team in 50 countries</h3>
+        <p>More than 1,400 ServiceNow practitioners deliver the same methods and quality wherever you operate.</p>
+        {note("the first two points follow the grid's proof of difference. The rest are from nttdata.com and the 5 Nov 2025 press release. Client to approve.")}
+      </li>
+    </ul>
+  </div>
+</section>'''
+
+    stories = f'''
+<!-- ============ PROOF: STORIES ============ -->
+<section class="section" id="stories" aria-labelledby="stories-title">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="kicker">Proof</p>
+        <h2 id="stories-title">Enterprises that keep running.</h2>
+      </div>
+      <p>How organisations use ServiceNow with NTT DATA.</p>
+    </div>
+    {story_cards(STORIES, flush=True)}
+    <p style="margin-top:28px"><a class="link-arrow" href="#/customer-stories">All customer stories</a></p>
+    <div class="stories-note">
+      {note("the grid lists proof points as client example TBC. These three stories are published on nttdata.com and stand in until one or two per pillar are named.")}
+      {note("coloured panels mark where photography from the NTT DATA brand library will go.")}
+    </div>
+  </div>
+</section>'''
+
+    # the grid's closing line, kept as written; each "Always ..." phrase stays on one line
+    closing = CLOSING
+    for k in ORDER:
+        closing = closing.replace(PILLARS[k]["name"] + ".", f'<span class="nw" style="--c:{PILLARS[k]["var"]}">{PILLARS[k]["name"]}<i>.</i></span>')
+    closing = closing.replace("In every industry.", '<span class="nw">In every industry.</span>')
+    gated = f'''
+<!-- ============ GATED PAPER ============ -->
+<section class="section gated" id="paper" aria-labelledby="paper-title">
+  <div class="wrap gated-grid">
+    <div>
+      <p class="kicker">The practice paper</p>
+      <h2 id="paper-title">{HOOK} {PROMISE}</h2>
+      <p class="gated-lede">How NTT DATA builds an enterprise that is always on, always connected and always resilient, on one ServiceNow foundation.</p>
+      <div class="report">
+        {COVER}
+        {INSIDE}
+      </div>
+      {note(PAPER_NOTE)}
+    </div>
+    {form("home", "Get the paper", "Tell us where to send it. It takes less than a minute.", "Send me the paper", next_route="insights/thank-you")}
+  </div>
+</section>
+
+<!-- ============ CLOSING CTA ============ -->
+<section class="closing" aria-labelledby="closing-title">
+  <div class="wrap closing-grid">
+    <h2 id="closing-title">{closing}</h2>
+    <div class="closing-cta">
+      <a class="btn btn-primary arrow" href="#/contact">Talk to a ServiceNow expert</a>
+      <a class="btn btn-line" href="#/get-started">Three ways to start</a>
+    </div>
+  </div>
+</section>'''
+
+    return view("home", "Home", "Homepage", "", hero + intro + bands + foundation + industries + roles + elite + stories + gated, hidden=False)
 
 
-def page_theme(key):
-    t = THEMES[key]
+def page_pillar(key):
+    p = PILLARS[key]
     i = ORDER.index(key)
     prev_k, next_k = ORDER[i - 1], ORDER[(i + 1) % 3]
-    rows = "".join(
-        f'<li><span class="from"><span class="vh">Today</span>{a}</span><span class="arr" aria-hidden="true">&rarr;</span><span class="to"><span><span class="vh">With ServiceNow</span>{b}</span></span></li>'
-        for a, b in t["fromto"]
-    )
-    sols = [s for s in SOLUTIONS if s["theme"] == key]
+    sols = [s for s in SOLUTIONS if s["pillar"] == key]
     hero = phero(
-        [("Home", ""), (t["name"], None)],
-        f'{t["name"]}<i>.</i>', t["lede"], c=t["var"], cls="theme",
-        after_h1=f'<p class="phero-promise">{t["promise"]}</p>',
-        ctas=cta_dark(),
-        aside=f'<div>{panel(key)}<p class="visual-note">{note("illustrative UI drawn for the mock. Not a product screenshot.")}</p></div>',
+        [("Home", ""), (p["name"], None)],
+        name_html(key), p["key"], c=p["var"], cls="theme",
+        kicker=f'<p class="kicker" style="color:{p["var"]}">{p["num"]} · {p["theme"]}</p>',
+        after_h1=f'<p class="phero-promise">{p["headline"]}</p>',
+        ctas=cta_dark((p["cta"], "get-started"), ("Talk to an expert", "contact")),
+        aside=f'<div>{panel(key)}<p class="visual-note">{PANEL_NOTE}</p></div>',
     )
+    support = ""
+    for title, text, proof, tbc in p["support"]:
+        label = "Proof to come" if tbc else "How"
+        cls = "metric" if tbc else "metric solid"
+        support += f'<li><h3>{title}</h3><p>{text}</p><div class="{cls}"><b>{label}</b>{proof}</div></li>'
+    roles = ""
+    for label, rid, worry, entry, says in AUDIENCES:
+        badge = '<span class="entry-badge">Usual starting point</span>' if entry == key else ""
+        cls = ' class="entry"' if entry == key else ""
+        roles += f'<li{cls}><h3>{label}</h3><p>{says[key]}</p>{badge}</li>'
+    objections = "".join(
+        f'<li><p class="they"><span class="lbl">The concern</span>&ldquo;{a}&rdquo;</p><p class="we"><span class="lbl">Our answer</span>{b}</p></li>'
+        for a, b in p["objections"]
+    )
+    led = [(name, line) for name, k, line in INDUSTRIES if k == key]
+    led_items = "".join(f"<li><h3>{name}</h3><p>{line}</p></li>" for name, line in led)
+    pstories = [s for s in STORIES if s["pillar"] == key]
+    story_block = ""
+    if pstories:
+        story_block = f'''<p class="lead" style="margin-top:22px">Published stories closest to this pillar:</p>
+      <ul class="plain" style="margin-top:14px">{"".join(f'<li><a href="#/customer-stories/{s["slug"]}">{s["title"]}</a></li>' for s in pstories)}</ul>'''
     body = f'''{hero}
-<section class="section" style="--c:{t["var"]}">
+<section class="section" style="--c:{p["var"]}">
   <div class="wrap">
     <div class="section-head">
       <div>
-        <p class="kicker">What changes</p>
-        <h2>What it looks like when you are {t["name"].lower()}.</h2>
+        <p class="kicker">Why now</p>
+        <h2>{p["kit_headline"]}</h2>
       </div>
-      <p>Four shifts we see most often when clients put ServiceNow at the centre of how work gets done.</p>
+      <p>{p["why_now"]}</p>
     </div>
-    <div class="fromto-head" aria-hidden="true"><span>Today</span><span>With ServiceNow</span></div>
-    <ul class="fromto">{rows}</ul>
+    <div class="fromto-head" aria-hidden="true"><span>The problem</span><span>What we deliver</span></div>
+    <ul class="fromto">
+      <li><span class="from"><span class="vh">The problem</span>{p["problem"]}</span><span class="arr" aria-hidden="true">&rarr;</span><span class="to"><span><span class="vh">What we deliver</span>{p["deliver"]}</span></span></li>
+    </ul>
   </div>
 </section>
-<section class="section mist">
+<section class="section mist" style="--c:{p["var"]}">
   <div class="wrap">
     <div class="section-head">
       <div>
-        <p class="kicker">Solutions</p>
-        <h2>Three ways we make you {t["name"].lower()}.</h2>
+        <p class="kicker">How it works</p>
+        <h2>{p["how_title"]}</h2>
       </div>
-      <p>Each solution area brings together the ServiceNow products and NTT DATA services you need. Most clients start with one and add the others.</p>
+      <p>{p["kit_subhead"]}</p>
+    </div>
+    <ul class="support">{support}</ul>
+    <p style="margin-top:22px">{note("dashed boxes are the proof the grid says to source (all TBC). Each becomes a figure once the client supplies it.")}</p>
+  </div>
+</section>
+<section class="section portfolio" style="background:#fff">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="kicker">Business value</p>
+        <h2>{p["value"]}</h2>
+      </div>
+      <div class="products">
+        <span class="lbl">ServiceNow and partner stack</span>
+        {stack_chips(key)}
+      </div>
     </div>
     {card_grid(sols)}
-    <p class="after-link"><a class="link-arrow" href="#/portfolio">See the whole portfolio</a></p>
+    <p class="after-link"><a class="link-arrow" href="#/foundation">See the whole foundation</a></p>
   </div>
 </section>
-{delivery()}
+<section class="section mist" style="--c:{p["var"]}">
+  <div class="wrap two-col">
+    <div>
+      <p class="kicker">For your role</p>
+      <h2>What {p["name"]} means for you.</h2>
+      <p class="lead">The same pillar, said the way each role hears it.</p>
+    </div>
+    <ul class="rolelist">{roles}</ul>
+  </div>
+</section>
+<section class="section" style="--c:{p["var"]}">
+  <div class="wrap">
+    <div class="section-head single">
+      <div>
+        <p class="kicker">Questions we hear</p>
+        <h2>Fair challenges, straight answers.</h2>
+      </div>
+    </div>
+    <ul class="objections">{objections}</ul>
+  </div>
+</section>
+<section class="section mist" style="--c:{p["var"]}">
+  <div class="wrap two-col">
+    <div>
+      <p class="kicker">Proof</p>
+      <h2>{p["name"]} in practice.</h2>
+      <div class="ph" style="margin-top:24px"><b>Client example to be confirmed</b>One named client story for this pillar: the situation, what changed and the result that proves it.</div>
+      {story_block}
+      <p style="margin-top:16px">{note("open question in the grid: which one or two client stories per pillar can be named.")}</p>
+    </div>
+    <div>
+      <p class="kicker">Where it leads</p>
+      <ul class="led">{led_items}</ul>
+      <p class="after-link"><a class="link-arrow" href="#/industries">See all industries</a></p>
+    </div>
+  </div>
+</section>
+{cta_band(p["cta"] + ".", p["decide"], primary=("See how to start", "get-started"), secondary=("Talk to an expert", "contact"), extra=note("open question in the grid: confirm the assessment and pilot offers exist and are priced."))}
 {proof_section()}
-{report_band()}
-<nav class="wrap pager" aria-label="Other themes">
-  <a href="#/{prev_k}" style="--c:{THEMES[prev_k]["var"]}"><small>Previous theme</small><span>{THEMES[prev_k]["name"]}<i>.</i></span></a>
-  <a href="#/{next_k}" style="--c:{THEMES[next_k]["var"]}"><small>Next theme</small><span>{THEMES[next_k]["name"]}<i>.</i></span></a>
+<nav class="wrap pager" aria-label="Other pillars">
+  <a href="#/{PILLARS[prev_k]["route"]}" style="--c:{PILLARS[prev_k]["var"]}"><small>Previous pillar</small><span>{name_html(prev_k)}</span></a>
+  <a href="#/{PILLARS[next_k]["route"]}" style="--c:{PILLARS[next_k]["var"]}"><small>Next pillar</small><span>{name_html(next_k)}</span></a>
 </nav>'''
-    return view(key, t["name"], "Theme page", key, body)
+    return view(p["route"], p["name"], "Pillar page", key, body)
 
 
-def page_portfolio():
-    hero = phero(
-        [("Home", ""), ("Portfolio", None)],
-        "Every ServiceNow workflow, from one global team.",
-        "Nine solution areas cover the whole ServiceNow platform. Each one maps to an outcome: agile, resilient or trusted.",
-        kicker='<p class="kicker" style="color:var(--sun)">The global portfolio</p>',
-        ctas=cta_dark(("Book a value workshop", "workshop"), ("Talk to an expert", "contact")),
+def page_foundation():
+    rows = "".join(
+        f'<div class="row"><dt><a href="#/{PILLARS[k]["route"]}">{PILLARS[k]["name"]}</a></dt><dd><div class="chips">{"".join(f"""<span class="chip">{x}</span>""" for x in PILLARS[k]["stack"])}</div></dd></div>'
+        for k in ORDER
     )
-    sap = cta_band(
-        "ServiceNow alongside SAP",
-        "Most of our clients run their business on SAP. We connect ServiceNow workflows to your SAP landscape, so finance, supply chain and service teams work from the same data.",
-        primary=("See how they fit together", "portfolio/servicenow-and-sap"), secondary=None, wrap_section=False,
+    aside = f'''<div><div class="glance">
+        <p class="glance-title"><span class="now-dot" aria-hidden="true"></span>What is in the foundation</p>
+        <dl>{rows}</dl>
+      </div><p class="visual-note" style="margin-top:14px">{note("stack per pillar as listed in the grid. Which products and partners are named externally is still to be confirmed.")}</p></div>'''
+    hero = phero(
+        [("Home", ""), ("Foundation", None)],
+        "One foundation on ServiceNow.",
+        "Built once, tuned for every industry. Designed, built and run by NTT DATA, with Armis, Veza and Moveworks already integrated.",
+        kicker='<p class="kicker" style="color:var(--sun)">The foundation</p>',
+        ctas=cta_dark(("Three ways to start", "get-started"), ("Talk to an expert", "contact")),
+        aside=aside,
     )
     body = f'''{hero}
 <section class="section portfolio">
   <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="kicker">Three pillars, one foundation</p>
+        <h2>Each pillar makes the others stronger.</h2>
+      </div>
+      <p>Most organisations start with one pillar. Because they share a foundation, the second and third build on what is already in place.</p>
+    </div>
+    {connects()}
     {card_grid(SOLUTIONS, filters=True)}
-    {sap}
+    <p style="margin-top:22px">{note("solution pages are draft copy built from the grid and public product descriptions.")}</p>
   </div>
 </section>
 {delivery()}
-{cta_band("Not sure where to start?", "A value workshop finds where ServiceNow will pay back first for your organisation, and leaves you with a one-page roadmap.", primary=("Book a value workshop", "workshop"), secondary=("Talk to an expert", "contact"))}'''
-    return view("portfolio", "Portfolio", "Portfolio index", "portfolio", body)
+{cta_band("Not sure where to start?", "Each pillar has a first step sized to prove value before you commit to more.", primary=("Three ways to start", "get-started"), secondary=("Talk to an expert", "contact"))}'''
+    return view("foundation", "Foundation", "Foundation index", "foundation", body)
 
 
 def glance_solution(s):
-    t = THEMES[s["theme"]]
+    p = pillar(s["pillar"])
     label = "Products" if s["head"] is PRODUCT_HEAD else "Includes"
     chips = "".join(f'<span class="chip">{c}</span>' for c in s["chips"])
+    if s["pillar"] in PILLARS:
+        pill = f'<a href="#/{p["route"]}">{p["name"]}</a>: {lower_first(p["theme"])}'
+        first = f'<a href="#/get-started">{PILLARS[s["pillar"]]["offer"][0]}</a>'
+    else:
+        pill = "All three pillars"
+        first = '<a href="#/get-started">An assessment or pilot</a>'
     return f'''<div class="glance">
         <p class="glance-title"><span class="now-dot" aria-hidden="true"></span>At a glance</p>
         <dl>
-          <div class="row"><dt>Theme</dt><dd><a href="#/{s["theme"]}">{t["name"]}</a>: {t["short"].lower()}</dd></div>
+          <div class="row"><dt>Pillar</dt><dd>{pill}</dd></div>
           <div class="row"><dt>{label}</dt><dd><div class="chips">{chips}</div></dd></div>
-          <div class="row"><dt>Delivered as</dt><dd>Advise, implement, run and adopt</dd></div>
-          <div class="row"><dt>First step</dt><dd><a href="#/workshop">A value workshop</a></dd></div>
+          <div class="row"><dt>Delivered as</dt><dd>Designed, built and run by NTT DATA</dd></div>
+          <div class="row"><dt>First step</dt><dd>{first}</dd></div>
         </dl>
       </div>'''
 
 
 def page_solution(s):
-    t = THEMES[s["theme"]]
+    p = pillar(s["pillar"])
     head = s["head"]
     outcomes = "".join(f"<li><h3>{a}</h3><p>{b}</p></li>" for a, b in s["outcomes"])
     rows = "".join(
         f'<div class="prow"><h3>{a}</h3><p><span class="lbl">{head[2]}</span>{b}</p><p><span class="lbl">{head[3]}</span>{c}</p></div>'
         for a, b, c in s["rows"]
     )
-    related = [x for x in SOLUTIONS if x["theme"] == s["theme"] and x is not s] + [SOL[s["also"]]]
+    related = [x for x in SOLUTIONS if x["pillar"] == s["pillar"] and x is not s]
+    if SOL[s["also"]] not in related:
+        related.append(SOL[s["also"]])
+    related = related[:3]
+    if s["pillar"] == "run":
+        talk = "Talk to us about running it for you."
+    elif s["title"].startswith("Now Assist"):
+        talk = f'Talk to us about {s["title"]}.'
+    else:
+        talk = f'Talk to us about {lower_first(s["title"])}.'
     hero = phero(
-        [("Home", ""), ("Portfolio", "portfolio"), (s["title"], None)],
-        s["title"], s["lede"], kicker=tag(s["theme"]), c=t["var"],
+        [("Home", ""), ("Foundation", "foundation"), (s["title"], None)],
+        s["title"], s["lede"], kicker=tag(s["pillar"]), c=p["var"],
         ctas=cta_dark(), aside=glance_solution(s),
+        extra=note("draft page. Copy follows the messaging grid where it can; product and partner detail is to be confirmed."),
     )
     body = f'''{hero}
-<section class="section" style="--c:{t["var"]}">
+<section class="section" style="--c:{p["var"]}">
   <div class="wrap">
     <div class="section-head single">
       <div>
         <p class="kicker">Outcomes</p>
-        <h2>What {s["title"]} delivers.</h2>
+        <h2>What it changes.</h2>
       </div>
     </div>
     <ul class="outcomes">{outcomes}</ul>
@@ -644,7 +820,7 @@ def page_solution(s):
   <div class="wrap">
     <div class="section-head single">
       <div>
-        <p class="kicker">On the platform</p>
+        <p class="kicker">On the foundation</p>
         <h2>{head[0]}.</h2>
       </div>
     </div>
@@ -659,73 +835,15 @@ def page_solution(s):
   <div class="wrap">
     <div class="section-head single">
       <div>
-        <p class="kicker">Related solutions</p>
+        <p class="kicker">Related</p>
         <h2>Often delivered together.</h2>
       </div>
     </div>
     {card_grid(related)}
   </div>
 </section>
-{cta_band(f"Talk to us about {s['title']}.", "Tell us what you are trying to achieve and we will put you in touch with the right specialist for your industry and region.")}'''
-    return view(f'portfolio/{s["slug"]}', s["title"], "Solution page", "portfolio", body)
-
-
-def page_sap():
-    links = [
-        ("SAP S/4HANA", "Finance and procurement workflows"),
-        ("SAP SuccessFactors", "HR Service Delivery"),
-        ("SAP Ariba", "Sourcing and supplier requests"),
-        ("SAP Cloud ALM", "IT Service Management and change"),
-    ]
-    rows = "".join(f'<div class="row"><dt>{a}</dt><dd>{b}</dd></div>' for a, b in links)
-    aside = f'''<div><div class="glance">
-        <p class="glance-title"><span class="now-dot" aria-hidden="true"></span>Where they connect</p>
-        <dl>{rows}</dl>
-      </div><p class="visual-note" style="margin-top:14px">{note("proposed page. Integration points and claims to be confirmed by the client's SAP and ServiceNow practices.")}</p></div>'''
-    hero = phero(
-        [("Home", ""), ("Portfolio", "portfolio"), ("ServiceNow alongside SAP", None)],
-        "ServiceNow alongside SAP",
-        "Your business runs on SAP. Your work flows through ServiceNow. We connect the two, so finance, supply chain and service teams work from the same data.",
-        kicker='<span class="tag" style="--c:var(--sky)">For SAP customers</span>',
-        ctas=cta_dark(), aside=aside,
-    )
-    outcomes = [
-        ("Keep the core clean", "Approvals, exceptions and service requests run as ServiceNow workflows, so custom code stays out of your SAP core."),
-        ("One front door for SAP services", "Employees raise HR, finance and procurement requests in one portal. ServiceNow completes the transaction in SAP."),
-        ("A steadier S/4HANA journey", "Incidents, changes and testing for your migration are managed in the same place as the rest of IT."),
-    ]
-    out = "".join(f"<li><h3>{a}</h3><p>{b}</p></li>" for a, b in outcomes)
-    body = f'''{hero}
-<section class="section" style="--c:var(--sky)">
-  <div class="wrap">
-    <div class="section-head single">
-      <div>
-        <p class="kicker">Outcomes</p>
-        <h2>What you gain when the two platforms work as one.</h2>
-      </div>
-    </div>
-    <ul class="outcomes">{out}</ul>
-  </div>
-</section>
-<section class="section mist">
-  <div class="wrap two-col">
-    <div>
-      <p class="kicker">Why one partner</p>
-      <h2>One team that knows both platforms.</h2>
-    </div>
-    <div>
-      <p class="lead" style="margin-top:0">NTT DATA Business Solutions has built its business on SAP. Our ServiceNow practice works alongside those SAP teams, so integration decisions are made by people who understand both sides.</p>
-      <ul class="plain" style="margin-top:26px">
-        <li>SAP process knowledge across finance, supply chain and HR</li>
-        <li>ServiceNow Global Elite Partner for consulting, implementation and resale</li>
-        <li>One contract, one delivery team and one support model</li>
-      </ul>
-    </div>
-  </div>
-</section>
-{delivery("We use the same four stages for SAP-connected work as for the rest of the portfolio.")}
-{cta_band("Running SAP and ServiceNow side by side?", "Tell us about your landscape and we will show you where connecting them pays back first.")}'''
-    return view("portfolio/servicenow-and-sap", "ServiceNow alongside SAP", "Feature page", "portfolio", body)
+{cta_band(talk, "Tell us what you are trying to achieve and we will put you in touch with the right specialist for your industry and region.")}'''
+    return view(f'foundation/{s["slug"]}', s["title"], "Solution page", "foundation", body)
 
 
 def page_why():
@@ -740,7 +858,7 @@ def page_why():
         <ol class="ladder" aria-label="ServiceNow partner segments, lowest to highest">
           <li style="--i:1">Registered</li><li style="--i:2">Select</li><li style="--i:3">Premier</li><li style="--i:4">Elite</li><li style="--i:5" class="top">Global Elite</li>
         </ol>
-      </div><p class="visual-note" style="margin-top:14px">''' + note("tier claim and segment names as on the homepage. Check against the current ServiceNow Partner Program guide.") + "</p></div>"
+      </div><p class="visual-note" style="margin-top:14px">''' + note("segment names as on the homepage. Check against the current ServiceNow Partner Program guide.") + "</p></div>"
     hero = phero(
         [("Home", ""), ("Why NTT DATA", None)],
         "Global <em>Elite</em>. The top tier of ServiceNow partnership.",
@@ -766,21 +884,22 @@ def page_why():
       <div class="stat"><b>50</b><span>countries serviced</span></div>
       <div class="stat"><b>5</b><span>ServiceNow partner awards in 2026</span></div>
     </div>
-    <div class="proof-note">{note("figures and awards are from nttdata.com (group level, Dec 2026). Confirm what Business Solutions wants to use.")}</div>
+    <div class="proof-note">{note("figures and awards are from nttdata.com (group level, Dec 2026). Confirm what the practice wants to use.")}</div>
   </div>
 </section>
 <section class="section elite">
   <div class="wrap elite-grid">
     <div>
-      <p class="kicker"><span class="now-dot" aria-hidden="true"></span>What it means for you</p>
-      <h2 style="font-size:clamp(34px,4vw,52px)">A partnership that goes beyond certification.</h2>
-      <p class="elite-lede">ServiceNow and NTT DATA build, sell and deliver AI-powered solutions together, and NTT DATA runs them in its own business first.</p>
+      <p class="kicker"><span class="now-dot" aria-hidden="true"></span>Proof of difference</p>
+      <h2 style="font-size:clamp(34px,4vw,52px)">Three reasons the foundation holds.</h2>
+      <p class="elite-lede">A Global Elite partnership, one foundation with an ecosystem already integrated, and a team that runs it as well as builds it.</p>
+      {eco()}
     </div>
     <ul class="points">
-      <li><h3>Strategic AI delivery partner</h3><p>In November 2025 ServiceNow named NTT DATA a strategic AI delivery partner, in a multi-year initiative across industries and regions.</p></li>
-      <li><h3>We run on ServiceNow ourselves</h3><p>NTT DATA is scaling the ServiceNow AI Platform across its own global operations as a lighthouse customer. What we recommend, we use.</p></li>
-      <li><h3>Solutions built together</h3><p>ServiceNow and NTT DATA co-develop and co-sell AI-powered solutions, and work together on new AI deployment models.</p></li>
-      <li><h3>One team in 50 countries</h3><p>More than 1,400 ServiceNow practitioners deliver the same methods and quality wherever you operate.</p>{note("facts in this column are from nttdata.com and the 5 Nov 2025 press release. Client to approve for use.")}</li>
+      <li><h3>ServiceNow Global Elite Partner</h3><p>The top segment of the ServiceNow Partner Program. In November 2025 ServiceNow also named NTT DATA a strategic AI delivery partner, in a multi-year initiative across industries and regions.</p></li>
+      <li><h3>One foundation, already integrated</h3><p>ServiceNow, Armis, Veza and Moveworks come together in one foundation, so you are not the first to connect them.</p></li>
+      <li><h3>We run it as well as build it</h3><p>NTT DATA designs, builds and operates the foundation, and is scaling the ServiceNow AI Platform across its own global operations as a lighthouse customer.</p></li>
+      <li><h3>One team in 50 countries</h3><p>More than 1,400 ServiceNow practitioners deliver the same methods and quality wherever you operate.</p>{note("the three reasons follow the grid's proof of difference. Supporting facts are from nttdata.com and the 5 Nov 2025 press release. Client to approve.")}</li>
     </ul>
   </div>
 </section>
@@ -798,10 +917,10 @@ def page_why():
   <div class="wrap">
     <div class="section-head">
       <div>
-        <p class="kicker">Part of NTT DATA</p>
-        <h2>The scale of a global technology group behind every project.</h2>
+        <p class="kicker">The Global ServiceNow Practice</p>
+        <h2>For enterprises that cannot afford to stop.</h2>
       </div>
-      <p>NTT DATA Business Solutions is part of NTT DATA, one of the world's largest technology services companies.</p>
+      <p>{BOILERPLATE}</p>
     </div>
     <div class="stats-row">
       <div class="stat"><b>$30bn+</b><span>business and technology services group</span></div>
@@ -809,31 +928,32 @@ def page_why():
       <div class="stat"><b>70+</b><span>countries with NTT DATA experts</span></div>
       <div class="stat"><b>$3bn+</b><span>invested in R&amp;D each year</span></div>
     </div>
-    <div class="proof-note">{note("group figures from NTT DATA's November 2025 press release boilerplate. Use the current boilerplate at build.")}</div>
+    <div class="proof-note">{note("paragraph is the 75-word boilerplate from the grid. Group figures are from NTT DATA's November 2025 press release; use the current ones at build.")}</div>
   </div>
 </section>
 {delivery()}
-{cta_band("See what a Global Elite Partner can do for you.", "Start with a conversation about your goals, or book a value workshop to build your roadmap.")}'''
+{cta_band("See what a Global Elite Partner can do for you.", "Start with a conversation about your goals, or pick one of three first steps.")}'''
     return view("why-ntt-data", "Why NTT DATA", "Partner page", "why", body)
 
 
 def page_industries():
     items = ""
-    for name, line, rel in INDUSTRIES:
-        links = "".join(f'<a href="#/portfolio/{r}">{SOL[r]["title"]}</a>' for r in rel)
-        items += f'<li><h3>{name}</h3><p>{line}</p><div class="rel">{links}</div></li>'
+    for name, k, line in INDUSTRIES:
+        p = PILLARS[k]
+        items += f'''<li data-theme="{k}" style="--c:{p["var"]}">{tag(k, "Leads with ")}<h3>{name}</h3><p>{line}</p><div class="rel"><a href="#/{p["route"]}">Explore {p["name"]}</a></div></li>'''
     hero = phero(
         [("Home", ""), ("Industries", None)],
-        "Built for how your industry works.",
-        "We combine ServiceNow platform knowledge with experience in your sector, so the platform reflects your regulations, your processes and your customers.",
+        "Built once. Tuned for every industry.",
+        "The foundation is the same wherever you work. What changes is the pillar that leads, and what it has to protect.",
         kicker='<p class="kicker" style="color:var(--sun)">Industries</p>',
         ctas=cta_dark(),
     )
     body = f'''{hero}
 <section class="section">
-  <div class="wrap">
-    <ul class="ind-list">{items}</ul>
-    <p style="margin-top:22px">{note("industry list follows nttdata.com. One-line descriptions are draft copy for the client to confirm.")}</p>
+  <div class="wrap filter-scope">
+    {filter_buttons("All industries", "Filter industries by the pillar that leads")}
+    <ul class="ind-list" aria-live="polite">{items}</ul>
+    <p style="margin-top:22px">{note("industries, lead pillars and lines are from the grid. Its open question: the practice's focus industries also include airlines, energy and utilities, and public sector. Align before publishing.")}</p>
   </div>
 </section>
 <section class="section mist">
@@ -841,9 +961,9 @@ def page_industries():
     <div class="section-head">
       <div>
         <p class="kicker">Customer stories</p>
-        <h2>Results in organisations like yours.</h2>
+        <h2>Enterprises that keep running.</h2>
       </div>
-      <p>See how NTT DATA clients in life sciences, the public sector and energy use ServiceNow.</p>
+      <p>How NTT DATA clients in life sciences, the public sector and energy use ServiceNow.</p>
     </div>
     {story_cards(STORIES, flush=True)}
     <p class="after-link"><a class="link-arrow" href="#/customer-stories">All customer stories</a></p>
@@ -857,7 +977,7 @@ def page_stories():
     hero = phero(
         [("Home", ""), ("Customer stories", None)],
         "Customer stories",
-        "How organisations use ServiceNow with NTT DATA to become more agile, resilient and trusted.",
+        "How organisations use ServiceNow with NTT DATA to stay always on, always connected and always resilient.",
         kicker='<p class="kicker" style="color:var(--sun)">Proof</p>',
     )
     body = f'''{hero}
@@ -865,7 +985,7 @@ def page_stories():
   <div class="wrap">
     {story_cards(STORIES, flush=True)}
     <div class="stories-note">
-      {note("story titles are published on nttdata.com. Client to confirm which references are approved for this site.")}
+      {note("story titles are published on nttdata.com. The grid lists proof points as client example TBC: one or two stories per pillar still to be named and approved.")}
       {note("coloured panels mark where photography from the NTT DATA brand library will go.")}
     </div>
   </div>
@@ -876,12 +996,13 @@ def page_stories():
 
 
 def page_story(s):
-    prods = "".join(f"<li>{p}</li>" for p in s["products"]) or "<li>To be confirmed</li>"
-    rel = "".join(f'<a href="#/portfolio/{r}">{SOL[r]["title"]}</a>' for r in s["related"])
+    p = PILLARS[s["pillar"]]
+    prods = "".join(f"<li>{x}</li>" for x in s["products"]) or "<li>To be confirmed</li>"
+    rel = "".join(f'<a href="#/foundation/{r}">{SOL[r]["title"]}</a>' for r in s["related"])
     hero = phero(
         [("Home", ""), ("Customer stories", "customer-stories"), (s["industry"], None)],
-        s["title"], s["fact"], c=s["c"],
-        kicker=f'<span class="tag" style="--c:{s["c"]}">{s["industry"]}</span>',
+        s["title"], s["fact"], c=p["var"],
+        kicker=f'<span class="tag" style="--c:{p["var"]}">{s["industry"]} · {p["name"]}</span>',
         extra=note("summary line is from the nttdata.com listing. Full story copy comes from the approved case study."),
     )
     body = f'''{hero}
@@ -911,8 +1032,9 @@ def page_story(s):
     <aside class="facts" aria-label="Story details">
       <dl>
         <div class="row"><dt>Industry</dt><dd>{s["industry"]}</dd></div>
+        <div class="row"><dt>Pillar</dt><dd><a href="#/{p["route"]}">{p["name"]}</a></dd></div>
         <div class="row"><dt>ServiceNow products</dt><dd><ul>{prods}</ul></dd></div>
-        <div class="row"><dt>Related solutions</dt><dd><div class="rel" style="flex-direction:column;gap:6px">{rel}</div></dd></div>
+        <div class="row"><dt>Related</dt><dd><div class="rel" style="flex-direction:column;gap:6px">{rel}</div></dd></div>
       </dl>
     </aside>
   </div>
@@ -931,46 +1053,45 @@ def page_insights():
     hero = phero(
         [("Home", ""), ("Insights", None)],
         "Insights",
-        "Research and practical guidance on getting more from ServiceNow, from the people who deliver it every day.",
-        kicker='<p class="kicker" style="color:var(--sun)">Reports and guides</p>',
+        "The thinking behind an enterprise that never has to pause, from the people who design, build and run it.",
+        kicker='<p class="kicker" style="color:var(--sun)">Film, papers and guides</p>',
     )
-    slots = "".join(
-        f'''<article class="res slot" style="--c:{THEMES[k]["var"]}">
-        <span class="type">{THEMES[k]["name"]} · Content slot</span>
-        <h3>Guide, webinar or checklist on being {THEMES[k]["name"].lower()}</h3>
-        <p>Gated asset to be supplied by the client by 14 December, as set out in the statement of work.</p>
+
+    def slot(kind, title, text):
+        return f'''<article class="res slot">
+        <span class="type">{kind} · Content slot</span>
+        <h3>{title}</h3>
+        <p>{text}</p>
       </article>'''
-        for k in ORDER
-    )
     body = f'''{hero}
 <section class="section tight">
   <div class="wrap">
     <div class="band report">
-      <div class="cover" aria-hidden="true"><b>NTT DATA</b><span>ServiceNow Insights and Vision Report 2026/27</span></div>
+      {COVER}
       <div>
-        <p class="kicker">Featured report</p>
-        <h3>{REPORT}</h3>
-        <p>See where ServiceNow customers are investing next, and what that means for your roadmap.</p>
+        <p class="kicker">Featured paper</p>
+        <h3>{PAPER}</h3>
+        <p>{PAPER_SUB}. {HOOK} {PROMISE}</p>
       </div>
-      <div class="band-cta"><a class="btn btn-sun arrow" href="#/insights/insights-and-vision-report">Get the report</a></div>
+      <div class="band-cta"><a class="btn btn-sun arrow" href="#/insights/practice-paper">Get the paper</a></div>
     </div>
   </div>
 </section>
 <section class="section mist">
   <div class="wrap">
-    <div class="section-head single"><div><p class="kicker">Library</p><h2>More to read.</h2></div></div>
+    <div class="section-head single"><div><p class="kicker">Library</p><h2>More to watch and read.</h2></div></div>
     <div class="res-grid">
       <article class="res">
-        <span class="type">Report · 2025 edition</span>
-        <h3>2025 ServiceNow Insight and Vision Report</h3>
-        <p>Last year's edition, available without a form.</p>
-        <button type="button" class="link-arrow" data-mock="Mock: on the live site this opens the 2025 report PDF.">Read the report</button>
+        <span class="type">Film · 30 seconds</span>
+        <h3>{PAPER}</h3>
+        <p>The idea in half a minute. {HOOK} {PROMISE}</p>
+        <button type="button" class="link-arrow" data-mock="Mock: on the live site this plays the 30-second film.">Watch the film</button>
       </article>
       <article class="res">
-        <span class="type">Report · 2024 edition</span>
-        <h3>2024 ServiceNow Insight and Vision Report</h3>
-        <p>The 2024 edition, available without a form.</p>
-        <button type="button" class="link-arrow" data-mock="Mock: on the live site this opens the 2024 report PDF.">Read the report</button>
+        <span class="type">Report · 2026/27</span>
+        <h3>{REPORT}</h3>
+        <p>Where ServiceNow customers are investing next.</p>
+        <button type="button" class="link-arrow" data-mock="Mock: on the live site this opens the report.">Read the report</button>
       </article>
       <article class="res">
         <span class="type">News · November 2025</span>
@@ -978,35 +1099,33 @@ def page_insights():
         <p>What the multi-year AI delivery partnership means for clients.</p>
         <a class="link-arrow" href="#/why-ntt-data">Read more</a>
       </article>
-      {slots}
+      {slot("Point of view", "An article that names the tension: the enterprise can't pause", "Awareness asset listed in the grid's buyer journey.")}
+      {slot("Webinar or playbook", "The model behind each pillar, and an industry playbook", "Consideration assets listed in the grid's buyer journey.")}
+      {slot("Datasheet", "Assessment and pilot datasheets, one per pillar", "Decision assets listed in the grid's buyer journey.")}
     </div>
-    <p style="margin-top:22px">{note("report titles are real (nttdata.com). Whether older editions are ungated is our suggestion. Dashed cards are empty slots for client assets.")}</p>
+    <p style="margin-top:22px">{note("the report title is real (nttdata.com). The film is the sizzle. Dashed cards are empty slots for the assets the grid names by buyer stage, to be supplied by the client.")}</p>
   </div>
 </section>
-{cta_band("Prefer to talk it through?", "Our ServiceNow advisers can walk you through the findings and what they mean for your organisation.")}'''
+{cta_band("Prefer to talk it through?", "Our ServiceNow advisers can walk you through the three pillars and what they mean for your organisation.")}'''
     return view("insights", "Insights", "Insights hub", "insights", body)
 
 
-def page_report():
-    f = form("report", "Get the report", "Tell us where to send it. It takes less than a minute.", "Send me the report", next_route="insights/thank-you")
+def page_paper():
+    f = form("paper", "Get the paper", "Tell us where to send it. It takes less than a minute.", "Send me the paper", next_route="insights/thank-you")
     body = f'''<div class="landing">
 <section class="gated">
   <div class="wrap">
-    {crumbs([("Home", ""), ("Insights", "insights"), ("Insights and Vision Report 2026/27", None)])}
+    {crumbs([("Home", ""), ("Insights", "insights"), ("The practice paper", None)])}
     <div class="gated-grid">
       <div>
-        <p class="kicker">Report</p>
-        <h1 tabindex="-1" style="color:#fff;font-size:clamp(36px,4.4vw,58px);line-height:1.06">See where ServiceNow customers are investing next.</h1>
-        <p class="gated-lede">The {REPORT} sets out the priorities shaping platform roadmaps this year.</p>
+        <p class="kicker">The practice paper</p>
+        <h1 tabindex="-1" style="color:#fff;font-size:clamp(36px,4.4vw,58px);line-height:1.06">{HOOK} {PROMISE}</h1>
+        <p class="gated-lede">How NTT DATA builds an enterprise that is always on, always connected and always resilient, on one ServiceNow foundation.</p>
         <div class="report">
-          <div class="cover" aria-hidden="true"><b>NTT DATA</b><span>ServiceNow Insights and Vision Report 2026/27</span></div>
-          <ul class="inside">
-            <li>How leaders are scaling AI agents safely</li>
-            <li>Where automation is paying back fastest</li>
-            <li>What to prioritise in your next roadmap</li>
-          </ul>
+          {COVER}
+          {INSIDE}
         </div>
-        {note("report title is real (nttdata.com). The three bullets are placeholder copy until we have the report.")}
+        {note(PAPER_NOTE)}
       </div>
       {f}
     </div>
@@ -1014,14 +1133,14 @@ def page_report():
 </section>
 </div>
 {proof_section()}'''
-    return view("insights/insights-and-vision-report", "Insights and Vision Report 2026/27", "Gated landing page", "insights", body)
+    return view("insights/practice-paper", "The practice paper", "Gated landing page", "insights", body)
 
 
 def page_thanks():
     nexts = [
-        ("Workshop", "Turn the findings into your own roadmap", "A value workshop finds where ServiceNow will pay back first for you.", "Book a value workshop", "workshop"),
-        ("Portfolio", "See the solutions behind the report", "Nine solution areas, grouped by the outcome you need.", "Explore the portfolio", "portfolio"),
-        ("Contact", "Talk the findings through", "Our advisers can walk you through what the report means for your organisation.", "Talk to an expert", "contact"),
+        ("First steps", "Turn the paper into a first step", "An assessment or a four-week pilot, one for each pillar.", "Three ways to start", "get-started"),
+        ("Foundation", "See what the foundation is made of", "The ServiceNow products and partners behind each pillar.", "Explore the foundation", "foundation"),
+        ("Contact", "Talk it through", "Our advisers can walk you through what the paper means for your organisation.", "Talk to an expert", "contact"),
     ]
     cards = "".join(
         f'<article class="res"><span class="type">{a}</span><h3>{b}</h3><p>{c}</p><a class="link-arrow" href="#/{e}">{d}</a></article>'
@@ -1029,11 +1148,11 @@ def page_thanks():
     )
     hero = phero(
         [("Home", ""), ("Insights", "insights"), ("Thank you", None)],
-        "Your report is ready.",
-        f"Thank you. We have also emailed you a link to the {REPORT}.",
+        "Your paper is ready.",
+        "Thank you. We have also emailed you a link to the paper.",
         kicker='<p class="kicker" style="color:var(--now-green)"><span class="now-dot" aria-hidden="true"></span>Thank you</p>',
-        ctas='<div class="dl-row"><button type="button" class="btn btn-sun arrow" data-mock="Mock: on the live site this downloads the report PDF from HubSpot.">Download the report</button></div>',
-        extra=note("thank-you page shown after either report form. The email and download are handled by HubSpot at build."),
+        ctas='<div class="dl-row"><button type="button" class="btn btn-sun arrow" data-mock="Mock: on the live site this downloads the paper from HubSpot.">Download the paper</button></div>',
+        extra=note("thank-you page shown after either paper form. The email and download are handled by HubSpot at build."),
         c="var(--now-green)",
     )
     body = f'''{hero}
@@ -1069,9 +1188,9 @@ def page_contact():
     <div class="side">
       <h2>What happens next</h2>
       <ol class="nexts">
-        <li><div><b>We match you with a specialist</b><span>Someone who knows your industry and the solution you asked about.</span></div></li>
+        <li><div><b>We match you with a specialist</b><span>Someone who knows your industry and the pillar you asked about.</span></div></li>
         <li><div><b>A first conversation</b><span>We listen to your goals and where you are with ServiceNow today.</span></div></li>
-        <li><div><b>A suggested next step</b><span>Often a value workshop, sometimes a demo or a reference call.</span></div></li>
+        <li><div><b>A suggested first step</b><span>Usually an assessment or a short pilot, sized to prove value before you commit to more.</span></div></li>
       </ol>
       {mini_badge()}
     </div>
@@ -1080,70 +1199,61 @@ def page_contact():
     return view("contact", "Contact", "Contact page", "", body)
 
 
-def page_workshop():
-    agenda = [
-        ("Where you are today", "Your current platform, processes and pain points."),
-        ("Where the value is", "Opportunities scored by benefit and effort across the three themes."),
-        ("What to do first", "A shortlist of quick wins and one flagship initiative."),
-        ("Your roadmap", "A one-page plan you can take to your leadership team."),
-    ]
-    steps = "".join(f"<li><h3>{a}</h3><p>{b}</p></li>" for a, b in agenda)
-    extra = '''<div class="field full">
-            <label for="workshop-format">Preferred format</label>
-            <select id="workshop-format" name="format"><option>In person</option><option>Remote</option><option>No preference</option></select>
+def page_start():
+    offers = ""
+    for k in ORDER:
+        p = PILLARS[k]
+        title, text = p["offer"]
+        offers += f'''<li style="--c:{p["var"]}">
+        {tag(k)}
+        <h3>{title}</h3>
+        <p class="lead">{p["decide"]}</p>
+        <p>{text}</p>
+        <a class="link-arrow" href="#/get-started:start-form">Request this</a>
+      </li>'''
+    opts = "".join(f"<option>{PILLARS[k]['offer'][0]}</option>" for k in ORDER) + "<option>Not sure yet</option>"
+    extra = f'''<div class="field full">
+            <label for="start-offer">I would like to start with</label>
+            <select id="start-offer" name="offer">{opts}</select>
           </div>'''
-    f = form("workshop", "Request a workshop", "We will come back to you with dates.", "Request my workshop",
-             thanks="On the live site our team would now contact you to agree a date.", flat=True, extra=extra)
+    f = form("start", "Request a first step", "We will come back to you with scope and dates.", "Send my request",
+             thanks="On the live site our team would now contact you to agree scope and dates.", flat=True, extra=extra)
     hero = phero(
-        [("Home", ""), ("Value workshop", None)],
-        "Find where ServiceNow pays back first.",
-        "The ServiceNow value workshop is a working session with our advisers. You leave with a prioritised list of opportunities and a one-page roadmap.",
-        kicker='<p class="kicker" style="color:var(--sun)">ServiceNow value workshop</p>',
-        ctas='<div class="hero-cta"><a class="btn btn-sun arrow" href="#/workshop:workshop-form">Request a workshop</a></div>',
-        extra=note("proposed offer. Format, length and any cost to be agreed with the client."),
+        [("Home", ""), ("Three ways to start", None)],
+        "Three ways to start.",
+        "Each pillar has a first step sized to prove value before you commit to more. Pick the one closest to what keeps you up.",
+        kicker='<p class="kicker" style="color:var(--sun)">Assessments and pilot</p>',
+        ctas='<div class="hero-cta"><a class="btn btn-sun arrow" href="#/get-started:start-form">Request a first step</a></div>',
+        extra=note("open question in the grid: confirm the assessment and pilot offers exist and are priced. Descriptions here are draft."),
     )
     body = f'''{hero}
-<section class="section delivery">
+<section class="section">
   <div class="wrap">
-    <div class="section-head">
-      <div>
-        <p class="kicker"><span class="now-dot" aria-hidden="true"></span>What we cover</p>
-        <h2>Four steps, one working session.</h2>
-      </div>
-      <p>We prepare with a short questionnaire, so the time together goes on decisions.</p>
-    </div>
-    <ol class="track">{steps}</ol>
+    <ul class="offers">{offers}</ul>
   </div>
 </section>
-<section class="section" id="workshop-form">
+<section class="section mist" id="start-form">
   <div class="wrap split">
     <div class="side">
-      <h2>Who should join</h2>
-      <ul class="plain">
-        <li>Your ServiceNow platform owner or IT leadership</li>
-        <li>Process owners from HR, customer service or operations</li>
-        <li>Risk, security or compliance leads</li>
-        <li>A business sponsor who can act on the outcome</li>
-      </ul>
-      <h2 style="margin-top:44px">What you leave with</h2>
-      <ul class="plain">
-        <li>A prioritised list of opportunities</li>
-        <li>An indicative business case for the first initiative</li>
-        <li>A one-page roadmap for the next 12 months</li>
-      </ul>
+      <h2>What happens next</h2>
+      <ol class="nexts">
+        <li><div><b>A short call</b><span>We confirm which first step fits and who should be involved.</span></div></li>
+        <li><div><b>The assessment or pilot</b><span>Run with your team, on your data, with a clear end date.</span></div></li>
+        <li><div><b>A decision you can stand behind</b><span>What it proved, what it would take to scale, and what we would run for you.</span></div></li>
+      </ol>
       {mini_badge()}
     </div>
     {f}
   </div>
 </section>'''
-    return view("workshop", "Value workshop", "Workshop landing page", "", body)
+    return view("get-started", "Three ways to start", "Offer landing page", "", body)
 
 
 def page_privacy():
     hero = phero(
         [("Home", ""), ("Privacy notice", None)],
         "Privacy notice",
-        "How NTT DATA Business Solutions collects and uses personal data on this website.",
+        "How NTT DATA collects and uses personal data on this website.",
     )
     body = f'''{hero}
 <section class="section">
@@ -1162,14 +1272,13 @@ def sitemap_dialog(count):
     def li(label, route, tpl, sub=False):
         cls = ' class="sub"' if sub else ""
         return f'<li{cls}><a href="#/{route}">{label}<small>{tpl}</small></a></li>'
-    col1 = "<h3>Start</h3><ul>" + li("Home", "", "Homepage") + "</ul><h3>Themes</h3><ul>" + "".join(li(THEMES[k]["name"], k, "Theme page") for k in ORDER) + "</ul>"
+    col1 = "<h3>Start</h3><ul>" + li("Home", "", "Homepage") + "</ul><h3>Pillars</h3><ul>" + "".join(li(PILLARS[k]["name"], PILLARS[k]["route"], "Pillar page") for k in ORDER) + "</ul>"
     col1 += "<h3>Proof</h3><ul>" + li("Why NTT DATA", "why-ntt-data", "Partner page") + li("Industries", "industries", "Industries page") + li("Customer stories", "customer-stories", "Story index")
     col1 += "".join(li(s["industry"] + " story", f'customer-stories/{s["slug"]}', "Story page", True) for s in STORIES) + "</ul>"
-    col2 = "<h3>Portfolio</h3><ul>" + li("All solutions", "portfolio", "Portfolio index")
-    col2 += "".join(li(s["title"], f'portfolio/{s["slug"]}', "Solution page", True) for s in SOLUTIONS)
-    col2 += li("ServiceNow alongside SAP", "portfolio/servicenow-and-sap", "Feature page", True) + "</ul>"
-    col3 = "<h3>Demand generation</h3><ul>" + li("Insights", "insights", "Insights hub") + li("Insights and Vision Report", "insights/insights-and-vision-report", "Gated landing page", True)
-    col3 += li("Thank you", "insights/thank-you", "Thank-you page", True) + li("Value workshop", "workshop", "Workshop landing page") + li("Contact", "contact", "Contact page") + "</ul>"
+    col2 = "<h3>Foundation</h3><ul>" + li("The foundation", "foundation", "Foundation index")
+    col2 += "".join(li(s["title"], f'foundation/{s["slug"]}', "Solution page", True) for s in SOLUTIONS) + "</ul>"
+    col3 = "<h3>Demand generation</h3><ul>" + li("Insights", "insights", "Insights hub") + li("The practice paper", "insights/practice-paper", "Gated landing page", True)
+    col3 += li("Thank you", "insights/thank-you", "Thank-you page", True) + li("Three ways to start", "get-started", "Offer landing page") + li("Contact", "contact", "Contact page") + "</ul>"
     col3 += "<h3>Legal</h3><ul>" + li("Privacy notice", "privacy", "Text page") + "</ul>"
     return f'''<dialog class="sitemap" id="sitemap" aria-labelledby="sitemapTitle">
   <div class="sm-head"><h2 id="sitemapTitle">All pages in this mock ({count})</h2><button type="button" id="pagesClose">Close</button></div>
@@ -1178,20 +1287,24 @@ def sitemap_dialog(count):
 
 
 def build():
-    pages = [page_home()] + [page_theme(k) for k in ORDER] + [page_portfolio()] + [page_solution(s) for s in SOLUTIONS]
-    pages += [page_sap(), page_why(), page_industries(), page_stories()] + [page_story(s) for s in STORIES]
-    pages += [page_insights(), page_report(), page_thanks(), page_workshop(), page_contact(), page_privacy()]
+    pages = [page_home()] + [page_pillar(k) for k in ORDER] + [page_foundation()] + [page_solution(s) for s in SOLUTIONS]
+    pages += [page_why(), page_industries(), page_stories()] + [page_story(s) for s in STORIES]
+    pages += [page_insights(), page_paper(), page_thanks(), page_start(), page_contact(), page_privacy()]
     count = len(pages)
-    nav = "".join(
-        f'<li><a href="#/{k}" data-nav="{k}" style="--c:{THEMES[k]["var"]}">{THEMES[k]["name"]}</a></li>' for k in ORDER
-    ) + '<li><a href="#/portfolio" data-nav="portfolio">Portfolio</a></li><li><a href="#/industries" data-nav="industries">Industries</a></li><li><a href="#/why-ntt-data" data-nav="why">Why NTT DATA</a></li><li><a href="#/insights" data-nav="insights">Insights</a></li>'
+    pillars_nav = "".join(
+        f'<li><a href="#/{PILLARS[k]["route"]}" data-nav="{k}" style="--c:{PILLARS[k]["var"]}" aria-label="{PILLARS[k]["name"]}">{PILLARS[k]["word"]}</a></li>'
+        for k in ORDER
+    )
+    nav = f'<li class="nav-pillars"><span class="nav-always" aria-hidden="true">Always</span><ul>{pillars_nav}</ul></li>'
+    nav += '<li><a href="#/foundation" data-nav="foundation">Foundation</a></li><li><a href="#/industries" data-nav="industries">Industries</a></li><li><a href="#/why-ntt-data" data-nav="why">Why NTT DATA</a></li><li><a href="#/insights" data-nav="insights">Insights</a></li>'
+    foot_pillars = "".join(f'<li><a href="#/{PILLARS[k]["route"]}">{PILLARS[k]["name"]}</a></li>' for k in ORDER)
     html = f'''<!DOCTYPE html>
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NTT DATA ServiceNow site mock</title>
-<meta name="description" content="Design mock: ServiceNow global portfolio website concept for NTT DATA Business Solutions.">
+<meta name="description" content="Design mock: ServiceNow site concept for NTT DATA's Global ServiceNow Practice.">
 <meta name="robots" content="noindex, nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1204,7 +1317,7 @@ def build():
 
 <div class="mockbar" role="note" aria-label="About this mock">
   <div class="wrap">
-    <span><strong>Design mock</strong> · Site concept v0.3 · Pixels and Ink for NTT DATA Business Solutions · Not a live site</span>
+    <span><strong>Design mock</strong> · Site concept {VERSION} · Pixels and Ink for NTT DATA Business Solutions · Not a live site</span>
     <span class="tools">
       <span class="tpl">Template: <b id="tplName">Homepage</b></span>
       <button type="button" id="pagesBtn">All pages ({count})</button>
@@ -1239,21 +1352,21 @@ def build():
         <div class="foot-lockup">{badge_img("foot-badge")}</div>
       </div>
       <div>
-        <h4>Themes</h4>
-        <ul><li><a href="#/agile">Agile</a></li><li><a href="#/resilient">Resilient</a></li><li><a href="#/trusted">Trusted</a></li></ul>
+        <h4>Pillars</h4>
+        <ul>{foot_pillars}</ul>
       </div>
       <div>
-        <h4>Portfolio</h4>
-        <ul><li><a href="#/portfolio">All solutions</a></li><li><a href="#/portfolio/servicenow-and-sap">ServiceNow alongside SAP</a></li><li><a href="#/industries">Industries</a></li><li><a href="#/customer-stories">Customer stories</a></li></ul>
+        <h4>Foundation</h4>
+        <ul><li><a href="#/foundation">The foundation</a></li><li><a href="#/industries">Industries</a></li><li><a href="#/customer-stories">Customer stories</a></li><li><a href="#/get-started">Three ways to start</a></li></ul>
       </div>
       <div>
         <h4>Company</h4>
-        <ul><li><a href="#/why-ntt-data">Why NTT DATA</a></li><li><a href="#/insights">Insights</a></li><li><a href="#/workshop">Value workshop</a></li><li><a href="#/contact">Contact</a></li><li><a href="#/privacy">Privacy notice</a></li></ul>
+        <ul><li><a href="#/why-ntt-data">Why NTT DATA</a></li><li><a href="#/insights">Insights</a></li><li><a href="#/contact">Contact</a></li><li><a href="#/privacy">Privacy notice</a></li></ul>
       </div>
     </div>
     <div class="legal">
       <p>Design mock prepared by Pixels and Ink Ltd for review by NTT DATA Business Solutions Ltd. Not a published NTT DATA website. The NTT DATA logo, the ServiceNow partner badge and product names are trademarks of their owners.</p>
-      <p>Site concept v0.3 · December 2026</p>
+      <p>Site concept {VERSION} · December 2026</p>
     </div>
   </div>
 </footer>

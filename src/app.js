@@ -80,14 +80,44 @@
     show(r.route, r.anchor, false);
   });
 
-  /* ---------- Portfolio filters (one per grid) ---------- */
+  /* ---------- Pillar filters (one per grid). "run" items sit under all three pillars. ---------- */
   $$(".filter-scope").forEach(function(scope){
-    var buttons = $$(".filters button", scope), cards = $$(".card", scope);
+    var buttons = $$(".filters button", scope), cards = $$("[data-theme]", scope);
     buttons.forEach(function(b){
       b.addEventListener("click", function(){
         var theme = b.getAttribute("data-filter");
         buttons.forEach(function(x){ x.setAttribute("aria-pressed", String(x === b)); });
-        cards.forEach(function(c){ c.hidden = !(theme === "all" || c.getAttribute("data-theme") === theme); });
+        cards.forEach(function(c){
+          var t = c.getAttribute("data-theme");
+          c.hidden = !(theme === "all" || t === theme || t === "run");
+        });
+      });
+    });
+  });
+
+  /* ---------- Role tabs: click, or arrow keys along the tab list ---------- */
+  $$("[data-tabs]").forEach(function(box){
+    var tabs = $$('[role="tab"]', box);
+    function pick(tab, focus){
+      tabs.forEach(function(t){
+        var on = t === tab;
+        t.setAttribute("aria-selected", String(on));
+        t.tabIndex = on ? 0 : -1;
+        document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+      });
+      if (focus) tab.focus();
+    }
+    tabs.forEach(function(tab, i){
+      tab.addEventListener("click", function(){ pick(tab, false); });
+      tab.addEventListener("keydown", function(e){
+        var n = tabs.length, to = -1;
+        if (e.key === "ArrowRight" || e.key === "ArrowDown") to = (i + 1) % n;
+        else if (e.key === "ArrowLeft" || e.key === "ArrowUp") to = (i + n - 1) % n;
+        else if (e.key === "Home") to = 0;
+        else if (e.key === "End") to = n - 1;
+        if (to < 0) return;
+        e.preventDefault();
+        pick(tabs[to], true);
       });
     });
   });
@@ -114,7 +144,7 @@
       box.setAttribute("role", "status");
       var h = document.createElement("h3"); h.textContent = "Thanks, " + name + ".";
       var p = document.createElement("p"); p.textContent = form.getAttribute("data-thanks") + " This is a mock, so nothing was sent or stored.";
-      var back = document.createElement("a"); back.className = "link-arrow"; back.href = "#/portfolio"; back.textContent = "Explore the portfolio";
+      var back = document.createElement("a"); back.className = "link-arrow"; back.href = "#/foundation"; back.textContent = "Explore the foundation";
       box.appendChild(h); box.appendChild(p); box.appendChild(back);
       form.replaceWith(box);
     });

@@ -1,4 +1,4 @@
-# NTT DATA Business Solutions: ServiceNow portfolio site (mock)
+# NTT DATA ServiceNow site (mock)
 
 Design mock for review. Not a live site: forms send nothing, and the pink
 "review notes" mark every item still to be confirmed by the client.
@@ -10,14 +10,15 @@ Keep this repository private.
 | Path | What it is |
 | --- | --- |
 | `index.html` | The whole mock (27 pages in one file). Uploaded together with `assets/`. |
+| `content.py` | All the copy: the three pillars, audiences, industries, solutions and stories, taken from the client's messaging grid. |
 | `assets/` | The official NTT DATA logo and ServiceNow partner badge, as supplied. The logo's empty margin is trimmed; nothing else is altered. |
-| `build.py` | Generates `index.html` from the page content and the parts in `src/`. |
-| `src/` | Styles, the home page body, the small script and the three illustrative panels. |
+| `build.py` | The page templates. Generates `index.html` from `content.py` and the parts in `src/`. |
+| `src/` | Styles, the small script and the three illustrative panels. |
 | `.github/workflows/deploy.yml` | Uploads `index.html` and `assets/` to the dev domain on every change to `main`. |
 
 ## Making a change
 
-Edit `build.py` (page content) or the files in `src/` (styles, home page), then:
+Edit `content.py` (words), `build.py` (page layouts) or the files in `src/` (styles), then:
 
 ```bash
 python3 build.py

@@ -32,8 +32,9 @@ h1[tabindex="-1"]:focus{outline:none}
 .phero-lede{font-size:clamp(18px,1.5vw,20.5px);line-height:1.55;margin-top:22px;max-width:36em}
 .phero .hero-cta{margin-top:30px}
 .phero.theme{padding-bottom:96px}
-.phero.theme h1{font-size:clamp(76px,11.5vw,164px);line-height:.92;letter-spacing:-.035em;margin-left:-.04em}
+.phero.theme h1{font-size:clamp(54px,7.2vw,104px);line-height:.94;letter-spacing:-.035em;margin-left:-.04em}
 .phero.theme h1 i{font-style:normal;color:var(--c)}
+.phero.theme h1 .alw{display:block}
 .phero-promise{font:400 clamp(26px,2.8vw,36px)/1.18 var(--display);color:#fff;margin-top:32px;text-wrap:balance}
 .phero .pillar-visual::before{opacity:.3}
 .phero .note{margin-top:18px}
@@ -45,7 +46,9 @@ h1[tabindex="-1"]:focus{outline:none}
 .glance .row{display:grid;grid-template-columns:112px minmax(0,1fr);gap:14px;padding:15px 0;border-top:1px solid rgba(255,255,255,.12)}
 .glance dt{font:600 12px/1.5 var(--body);letter-spacing:.08em;text-transform:uppercase;color:#9FBDCA}
 .glance dd{margin:0;color:#E7F3F7;font-size:15.5px;line-height:1.45}
-.glance dd a{color:#fff;font-weight:600}
+.glance dd a,.glance dt a{color:#fff;font-weight:600}
+.glance dt a{text-decoration:none}
+.glance dt a:hover{text-decoration:underline}
 .glance .chips{gap:6px}
 
 /* ---------- From / to ---------- */
@@ -87,6 +90,7 @@ h1[tabindex="-1"]:focus{outline:none}
 .track li::before{content:counter(step);position:absolute;top:0;left:0;width:38px;height:38px;border-radius:50%;background:var(--now-green);color:var(--now-teal);font:700 15px/38px var(--body);text-align:center}
 .track li::after{content:"";position:absolute;top:18px;left:50px;right:12px;height:2px;background:rgba(255,255,255,.22)}
 .track li:last-child::after{display:none}
+.track.three{grid-template-columns:repeat(3,minmax(0,1fr))}
 .track h3{color:#fff;font:400 27px/1.2 var(--display);margin-bottom:8px}
 .track p{font-size:16px;line-height:1.5}
 
@@ -98,11 +102,43 @@ h1[tabindex="-1"]:focus{outline:none}
 .band.report{grid-template-columns:108px minmax(0,1fr) auto;margin-top:0}
 .band.report .cover{padding:11px;border-radius:8px;gap:8px}
 .band.report .cover b{font-size:8px}
-.band.report .cover span{font-size:11px;line-height:1.2}
+.band.report .cover span{font-size:9.5px;line-height:1.25}
 .band .kicker{color:var(--sun);margin-bottom:12px}
 .band h3{line-height:1.2}
 
-/* ---------- Theme pager ---------- */
+/* ---------- Pillar page: how it works, roles, objections, proof ---------- */
+.support{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.support li{background:#fff;border:1px solid var(--line);border-top:4px solid var(--c);border-radius:var(--r-card);padding:24px 22px 22px;display:flex;flex-direction:column;gap:12px}
+.support h3{font:400 27px/1.15 var(--display)}
+.support p{font-size:16px;line-height:1.5}
+.metric{margin-top:auto;border:1.5px dashed #AEB8C4;border-radius:10px;padding:12px 14px;font-size:14px;line-height:1.4;color:var(--muted);background:var(--mist)}
+.metric b{display:block;font:600 11px/1 var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--navy);margin-bottom:7px}
+.metric.solid{border:1px solid var(--line);background:#fff;color:var(--navy)}
+.rolelist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.rolelist li{background:#fff;border:1px solid var(--line);border-radius:var(--r-card);padding:20px 22px 22px;display:grid;gap:10px;align-content:start}
+.rolelist li.entry{border-left:4px solid var(--c)}
+.rolelist h3{font:600 12.5px/1.2 var(--body);letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.rolelist p{font:400 21px/1.3 var(--display);color:var(--navy)}
+.rolelist .entry-badge{justify-self:start}
+.objections{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.objections li{border:1px solid var(--line);border-radius:var(--r-card);overflow:hidden;display:flex;flex-direction:column;background:#fff}
+.objections .they{padding:24px 24px 22px;font:400 23px/1.25 var(--display);color:var(--navy);background:var(--mist)}
+.objections .they .lbl,.objections .we .lbl{font-family:var(--body)}
+.objections .we{padding:22px 24px 26px;font-size:16.5px;line-height:1.5;border-top:4px solid var(--c);flex:1}
+.led{border-top:1px solid var(--navy);margin-top:6px}
+.led li{padding:18px 0;border-bottom:1px solid #D5DAE0;display:grid;gap:4px}
+.led h3{font:400 23px/1.2 var(--display)}
+.led p{font-size:16px}
+
+/* ---------- Three ways to start ---------- */
+.offers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.offers li{border:1px solid var(--line);border-top:5px solid var(--c);border-radius:var(--r-card);padding:28px 26px 26px;display:flex;flex-direction:column;gap:14px;background:#fff}
+.offers h3{font:400 28px/1.15 var(--display)}
+.offers .lead{font:600 16.5px/1.4 var(--body);color:var(--navy)}
+.offers p{font-size:16px;line-height:1.5}
+.offers .link-arrow{margin-top:auto;align-self:flex-start}
+
+/* ---------- Pillar pager ---------- */
 .pager{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--line)}
 .pager a{padding:40px 0;text-decoration:none;color:var(--navy);display:flex;flex-direction:column;gap:8px}
 .pager a+a{align-items:flex-end;text-align:right;border-left:1px solid var(--line)}
@@ -175,7 +211,7 @@ button.link-arrow{background:none;border:0;border-bottom:2px solid transparent;p
 .dl-row{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:30px}
 .next-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 
-/* ---------- Contact and workshop ---------- */
+/* ---------- Contact and first steps ---------- */
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.82fr);gap:72px;align-items:start}
 .form.flat{box-shadow:none;border:1px solid var(--line)}
 .field textarea{font:400 16px/1.5 var(--body);color:var(--navy);min-height:120px;padding:12px 14px;border:1px solid #B9C2CC;border-radius:10px;background:#fff;width:100%;resize:vertical}
@@ -217,6 +253,10 @@ dialog.sitemap::backdrop{background:rgba(7,15,38,.62)}
   .res-grid,.next-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .track{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:40px}
   .track li:nth-child(2)::after{display:none}
+  .track.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .track.three li:nth-child(2)::after{display:block}
+  .support{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .objections,.offers{grid-template-columns:minmax(0,1fr)}
   .stats-row{grid-template-columns:repeat(2,minmax(0,1fr))}
   .stats-row .stat:nth-child(3){border-left:0}
   .stats-row .stat:nth-child(n+3){border-top:1px solid var(--line)}
@@ -235,8 +275,8 @@ dialog.sitemap::backdrop{background:rgba(7,15,38,.62)}
   .fromto .from,.fromto .to{display:block}
   .fromto .to{border-left:0;border-top:4px solid var(--c);padding:16px 20px 18px}
   .fromto .vh{position:static;width:auto;height:auto;overflow:visible;clip:auto;white-space:normal;display:block;font:600 11.5px/1 var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
-  .outcomes,.res-grid,.next-grid,.ind-list,.results,.track,.sm-body{grid-template-columns:minmax(0,1fr)}
-  .track li::after{display:none}
+  .outcomes,.res-grid,.next-grid,.ind-list,.results,.track,.track.three,.sm-body,.support,.rolelist{grid-template-columns:minmax(0,1fr)}
+  .track li::after,.track.three li:nth-child(2)::after{display:none}
   .track{row-gap:32px}
   .prow{grid-template-columns:minmax(0,1fr);padding:24px 0}
   .prow.phead{display:none}
