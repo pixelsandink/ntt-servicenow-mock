@@ -124,6 +124,9 @@ h1[tabindex="-1"]:focus{outline:none}
 .two-col h2{font-size:clamp(32px,3.6vw,46px);line-height:1.1}
 .two-col .lead{font-size:18px;margin-top:18px;max-width:30em}
 .phero .ladder{margin-top:6px}
+.ladder-head{display:flex;align-items:center;gap:14px;margin:-10px 0 18px -10px}
+.ladder-head .badge-img{width:118px;height:118px}
+.ladder-head .ladder-cap{margin-top:8px}
 .ladder-card{background:linear-gradient(180deg,rgba(3,45,66,.95),rgba(3,45,66,.86));border:1px solid rgba(255,255,255,.16);border-radius:var(--r-panel);padding:28px 26px 24px;box-shadow:0 30px 80px rgba(0,0,0,.45)}
 
 /* ---------- Industries ---------- */
@@ -184,10 +187,8 @@ button.link-arrow{background:none;border:0;border-bottom:2px solid transparent;p
 .nexts li::before{content:counter(n);width:38px;height:38px;border-radius:50%;background:var(--navy);color:#fff;font:700 15px/38px var(--body);text-align:center}
 .nexts b{display:block;font-weight:600}
 .nexts span{color:var(--ink);font-size:16px}
-.mini-badge{margin-top:34px;background:var(--now-teal);color:#B9D3DE;border-radius:var(--r-card);padding:22px 24px;display:grid;gap:8px;font-size:14.5px;line-height:1.45}
-.mini-badge .who{display:flex;align-items:center;gap:10px;font:600 14px/1 var(--body);color:#fff}
-.mini-badge .tier{font:300 28px/1.1 var(--display);color:#fff}
-.mini-badge .tier em{font-style:normal;color:var(--now-green)}
+.mini-badge{margin-top:34px;background:var(--now-teal);color:#B9D3DE;border-radius:var(--r-card);padding:14px 24px 14px 14px;display:flex;align-items:center;gap:14px;font-size:14.5px;line-height:1.45}
+.mini-badge .badge-img{width:112px;height:112px}
 .plain{display:grid;gap:12px;font-size:16.5px;color:var(--navy)}
 .plain li{padding-left:22px;position:relative}
 .plain li::before{content:"";position:absolute;left:0;top:.7em;width:10px;height:2px;background:var(--blue)}

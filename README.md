@@ -9,10 +9,11 @@ Keep this repository private.
 
 | Path | What it is |
 | --- | --- |
-| `index.html` | The whole mock (27 pages in one file). This is the file that gets uploaded. |
+| `index.html` | The whole mock (27 pages in one file). Uploaded together with `assets/`. |
+| `assets/` | The official NTT DATA logo and ServiceNow partner badge, as supplied. The logo's empty margin is trimmed; nothing else is altered. |
 | `build.py` | Generates `index.html` from the page content and the parts in `src/`. |
 | `src/` | Styles, the home page body, the small script and the three illustrative panels. |
-| `.github/workflows/deploy.yml` | Uploads `index.html` to the dev domain on every change to `main`. |
+| `.github/workflows/deploy.yml` | Uploads `index.html` and `assets/` to the dev domain on every change to `main`. |
 
 ## Making a change
 

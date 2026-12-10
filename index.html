@@ -83,15 +83,18 @@ h1,h2,h3,h4{font-family:var(--display);font-weight:300;color:var(--navy);text-wr
 
 /* ---------- Header ---------- */
 .site-header{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.97);border-bottom:1px solid var(--line)}
-.header-row{display:flex;align-items:center;gap:14px 26px;min-height:74px;flex-wrap:wrap}
-.brand{display:flex;flex-direction:column;text-decoration:none;line-height:1;flex:none}
-.brand-mark{font:700 23px/1 var(--body);letter-spacing:.025em;color:var(--blue)}
-.brand-sub{font:500 11.5px/1 var(--body);color:var(--navy);margin-top:5px}
-.lockup{display:flex;align-items:center;gap:9px;padding-left:22px;border-left:1px solid var(--line);font:600 13px/1.2 var(--body);color:var(--navy);flex:none}
+.header-row{display:flex;align-items:center;gap:14px 22px;min-height:74px;flex-wrap:wrap}
+.brand{display:flex;flex-direction:column;align-items:flex-start;text-decoration:none;line-height:1;flex:none}
+.brand-logo{display:block;height:30px;width:auto}
+/* descriptor sits under the wordmark, clear of the symbol (26% of the logo's width) */
+.brand-sub{font:500 11.5px/1 var(--body);color:var(--navy);margin:6px 0 0 26%;white-space:nowrap}
+.lockup{display:flex;align-items:center;gap:7px;padding-left:18px;border-left:1px solid var(--line);font:600 13px/1.2 var(--body);color:var(--navy);flex:none}
 .lockup small{display:block;font:500 11.5px/1.2 var(--body);color:var(--muted)}
+/* the badge file carries its own 5% clear margin */
+.lockup-badge{display:block;width:52px;height:52px;flex:none;margin:-2px 0}
 .now-dot{width:11px;height:11px;border-radius:50%;background:var(--now-green);box-shadow:0 0 0 4px rgba(98,216,78,.22);flex:none}
 .site-nav{margin-left:auto}
-.site-nav ul{display:flex;gap:22px;align-items:center}
+.site-nav ul{display:flex;gap:20px;align-items:center}
 .site-nav a{font:500 15px/1 var(--body);color:var(--navy);text-decoration:none;padding:8px 0;display:inline-flex;align-items:center;gap:8px;border-bottom:2px solid transparent;white-space:nowrap}
 .site-nav a:hover{border-bottom-color:var(--c,var(--blue))}
 .site-nav a[style]::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c)}
@@ -129,10 +132,8 @@ h1,h2,h3,h4{font-family:var(--display);font-weight:300;color:var(--navy);text-wr
 /* ---------- Proof strip ---------- */
 .proof{position:relative;z-index:2;margin-top:-76px}
 .proof-card{background:#fff;border-radius:20px;box-shadow:0 22px 60px rgba(7,15,38,.16);display:grid;grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,1fr));overflow:hidden}
-.proof-badge{background:var(--now-teal);color:#fff;padding:30px 34px;display:flex;flex-direction:column;gap:10px;justify-content:center}
-.proof-badge .who{display:flex;align-items:center;gap:10px;font:600 15px/1 var(--body);letter-spacing:.01em}
-.proof-badge .tier{font:300 38px/1.05 var(--display);letter-spacing:-.015em}
-.proof-badge .tier em{font-style:normal;color:var(--now-green)}
+.proof-badge{background:var(--now-teal);color:#fff;padding:20px 30px 20px 20px;display:flex;align-items:center;gap:16px}
+.badge-img{display:block;flex:none;width:150px;height:150px}
 .proof-badge p{font-size:14.5px;line-height:1.45;color:#B9D3DE}
 .stat{padding:30px 28px;border-left:1px solid var(--line);display:flex;flex-direction:column;gap:8px;justify-content:center}
 .stat b{font:300 50px/1 var(--display);color:var(--navy);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
@@ -313,13 +314,14 @@ h1,h2,h3,h4{font-family:var(--display);font-weight:300;color:var(--navy);text-wr
 .btn-line:hover{background:rgba(0,114,188,.07)}
 .site-footer{background:var(--navy);color:#A9B4C6;font-size:14.5px;padding:56px 0 34px}
 .foot-grid{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:36px}
-.site-footer .brand-mark{color:#fff}
+.site-footer .brand-logo{height:34px;filter:brightness(0) invert(1)}
 .site-footer .brand-sub{color:#A9B4C6}
 .foot-grid h4{font:600 13px/1 var(--body);letter-spacing:.1em;text-transform:uppercase;color:#fff;margin-bottom:16px}
 .foot-grid li+li{margin-top:10px}
 .site-footer a{color:#D5DEEA;text-decoration:none}
 .site-footer a:hover{text-decoration:underline}
-.foot-lockup{display:flex;align-items:center;gap:10px;margin-top:22px;color:#fff;font-weight:600}
+.foot-lockup{margin-top:22px}
+.foot-badge{display:block;width:112px;height:112px;margin-left:-6px}
 .legal{border-top:1px solid rgba(255,255,255,.14);margin-top:40px;padding-top:22px;display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between;font-size:13px;line-height:1.5}
 .legal p{max-width:70ch}
 
@@ -354,12 +356,15 @@ h1,h2,h3,h4{font-family:var(--display);font-weight:300;color:var(--navy);text-wr
   .map-foot b{flex-basis:100%}
   .map-foot b+span::before{display:none}
   .lockup{padding-left:14px}
+  .lockup-badge{width:46px;height:46px}
+  .brand-logo{height:26px}
   .header-cta{display:none}
   .hero{padding:44px 0 120px}
   .lane{grid-template-columns:minmax(0,1fr);gap:12px}
   .proof-card{grid-template-columns:minmax(0,1fr)}
   .stat{border-left:0;border-top:1px solid var(--line);padding:22px 24px}
-  .proof-badge{padding:26px 24px}
+  .proof-badge{padding:16px 22px 16px 14px}
+  .proof-badge .badge-img{width:122px;height:122px}
   .cards,.stories,.fields,.foot-grid{grid-template-columns:minmax(0,1fr)}
   .steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:20px}
   .steps li:nth-child(2)::before{right:0}
@@ -503,6 +508,9 @@ h1[tabindex="-1"]:focus{outline:none}
 .two-col h2{font-size:clamp(32px,3.6vw,46px);line-height:1.1}
 .two-col .lead{font-size:18px;margin-top:18px;max-width:30em}
 .phero .ladder{margin-top:6px}
+.ladder-head{display:flex;align-items:center;gap:14px;margin:-10px 0 18px -10px}
+.ladder-head .badge-img{width:118px;height:118px}
+.ladder-head .ladder-cap{margin-top:8px}
 .ladder-card{background:linear-gradient(180deg,rgba(3,45,66,.95),rgba(3,45,66,.86));border:1px solid rgba(255,255,255,.16);border-radius:var(--r-panel);padding:28px 26px 24px;box-shadow:0 30px 80px rgba(0,0,0,.45)}
 
 /* ---------- Industries ---------- */
@@ -563,10 +571,8 @@ button.link-arrow{background:none;border:0;border-bottom:2px solid transparent;p
 .nexts li::before{content:counter(n);width:38px;height:38px;border-radius:50%;background:var(--navy);color:#fff;font:700 15px/38px var(--body);text-align:center}
 .nexts b{display:block;font-weight:600}
 .nexts span{color:var(--ink);font-size:16px}
-.mini-badge{margin-top:34px;background:var(--now-teal);color:#B9D3DE;border-radius:var(--r-card);padding:22px 24px;display:grid;gap:8px;font-size:14.5px;line-height:1.45}
-.mini-badge .who{display:flex;align-items:center;gap:10px;font:600 14px/1 var(--body);color:#fff}
-.mini-badge .tier{font:300 28px/1.1 var(--display);color:#fff}
-.mini-badge .tier em{font-style:normal;color:var(--now-green)}
+.mini-badge{margin-top:34px;background:var(--now-teal);color:#B9D3DE;border-radius:var(--r-card);padding:14px 24px 14px 14px;display:flex;align-items:center;gap:14px;font-size:14.5px;line-height:1.45}
+.mini-badge .badge-img{width:112px;height:112px}
 .plain{display:grid;gap:12px;font-size:16.5px;color:var(--navy)}
 .plain li{padding-left:22px;position:relative}
 .plain li::before{content:"";position:absolute;left:0;top:.7em;width:10px;height:2px;background:var(--blue)}
@@ -639,7 +645,7 @@ dialog.sitemap::backdrop{background:rgba(7,15,38,.62)}
 
 <div class="mockbar" role="note" aria-label="About this mock">
   <div class="wrap">
-    <span><strong>Design mock</strong> · Site concept v0.2 · Pixels and Ink for NTT DATA Business Solutions · Not a live site</span>
+    <span><strong>Design mock</strong> · Site concept v0.3 · Pixels and Ink for NTT DATA Business Solutions · Not a live site</span>
     <span class="tools">
       <span class="tpl">Template: <b id="tplName">Homepage</b></span>
       <button type="button" id="pagesBtn">All pages (27)</button>
@@ -651,12 +657,12 @@ dialog.sitemap::backdrop{background:rgba(7,15,38,.62)}
 <header class="site-header" id="top">
   <div class="wrap header-row">
     <a class="brand" href="#/" aria-label="NTT DATA Business Solutions, home">
-      <span class="brand-mark">NTT DATA</span>
+      <img class="brand-logo" src="assets/ntt-data-logo.png" alt="" width="1313" height="269">
       <span class="brand-sub">Business Solutions</span>
     </a>
     <div class="lockup">
-      <span class="now-dot" aria-hidden="true"></span>
-      <span>ServiceNow <small>Global Elite Partner</small></span>
+      <img class="lockup-badge" src="assets/servicenow-global-elite-partner.webp" alt="ServiceNow" width="600" height="600">
+      <span>Global Elite <small>Partner</small></span>
     </div>
     <nav class="site-nav" aria-label="Primary"><ul><li><a href="#/agile" data-nav="agile" style="--c:var(--agile)">Agile</a></li><li><a href="#/resilient" data-nav="resilient" style="--c:var(--resilient)">Resilient</a></li><li><a href="#/trusted" data-nav="trusted" style="--c:var(--trusted)">Trusted</a></li><li><a href="#/portfolio" data-nav="portfolio">Portfolio</a></li><li><a href="#/industries" data-nav="industries">Industries</a></li><li><a href="#/why-ntt-data" data-nav="why">Why NTT DATA</a></li><li><a href="#/insights" data-nav="insights">Insights</a></li></ul></nav>
     <a class="btn btn-primary btn-sm header-cta" href="#/contact">Talk to an expert</a>
@@ -721,8 +727,7 @@ dialog.sitemap::backdrop{background:rgba(7,15,38,.62)}
   <div class="wrap">
     <div class="proof-card">
       <div class="proof-badge">
-        <span class="who"><span class="now-dot" aria-hidden="true"></span>ServiceNow</span>
-        <span class="tier">Global <em>Elite</em> Partner</span>
+        <img class="badge-img" src="assets/servicenow-global-elite-partner.webp" alt="ServiceNow Global Elite Partner" width="600" height="600">
         <p>The highest segment in the ServiceNow Partner Program, held for consulting, implementation and resale.</p>
       </div>
       <div class="stat"><b>500+</b><span>active ServiceNow clients</span></div>
@@ -730,8 +735,8 @@ dialog.sitemap::backdrop{background:rgba(7,15,38,.62)}
       <div class="stat"><b>50</b><span>countries serviced</span></div>
     </div>
     <div class="proof-note">
-      <span class="note">Note: the NTT DATA logo and ServiceNow partner badge are typeset stand-ins. Swap for the official brand assets.</span>
-      <span class="note">Note: tier shown as briefed. nttdata.com currently says "Elite Partner". Confirm exact wording and badge with the client.</span>
+      <span class="note">Note: logo and partner badge are the supplied official files. The footer shows the blue logo in white; swap for the official reversed file.</span>
+      <span class="note">Note: badge as supplied. nttdata.com currently says "Elite Partner" in its copy. Confirm the wording the client wants.</span>
       <span class="note">Note: figures are from nttdata.com (group level, Dec 2026). Confirm the numbers Business Solutions wants to use.</span>
     </div>
   </div>
@@ -1220,8 +1225,7 @@ dialog.sitemap::backdrop{background:rgba(7,15,38,.62)}
   <div class="wrap">
     <div class="proof-card">
       <div class="proof-badge">
-        <span class="who"><span class="now-dot" aria-hidden="true"></span>ServiceNow</span>
-        <span class="tier">Global <em>Elite</em> Partner</span>
+        <img class="badge-img" src="assets/servicenow-global-elite-partner.webp" alt="ServiceNow Global Elite Partner" width="600" height="600">
         <p>The highest segment in the ServiceNow Partner Program, held for consulting, implementation and resale.</p>
       </div>
       <div class="stat"><b>500+</b><span>active ServiceNow clients</span></div>
@@ -1345,8 +1349,7 @@ dialog.sitemap::backdrop{background:rgba(7,15,38,.62)}
   <div class="wrap">
     <div class="proof-card">
       <div class="proof-badge">
-        <span class="who"><span class="now-dot" aria-hidden="true"></span>ServiceNow</span>
-        <span class="tier">Global <em>Elite</em> Partner</span>
+        <img class="badge-img" src="assets/servicenow-global-elite-partner.webp" alt="ServiceNow Global Elite Partner" width="600" height="600">
         <p>The highest segment in the ServiceNow Partner Program, held for consulting, implementation and resale.</p>
       </div>
       <div class="stat"><b>500+</b><span>active ServiceNow clients</span></div>
@@ -1470,8 +1473,7 @@ dialog.sitemap::backdrop{background:rgba(7,15,38,.62)}
   <div class="wrap">
     <div class="proof-card">
       <div class="proof-badge">
-        <span class="who"><span class="now-dot" aria-hidden="true"></span>ServiceNow</span>
-        <span class="tier">Global <em>Elite</em> Partner</span>
+        <img class="badge-img" src="assets/servicenow-global-elite-partner.webp" alt="ServiceNow Global Elite Partner" width="600" height="600">
         <p>The highest segment in the ServiceNow Partner Program, held for consulting, implementation and resale.</p>
       </div>
       <div class="stat"><b>500+</b><span>active ServiceNow clients</span></div>
@@ -2611,11 +2613,16 @@ dialog.sitemap::backdrop{background:rgba(7,15,38,.62)}
         
       </div>
       <div><div class="ladder-card">
-        <p class="glance-title"><span class="now-dot" aria-hidden="true"></span>ServiceNow partner segments</p>
+        <div class="ladder-head">
+          <img class="badge-img" src="assets/servicenow-global-elite-partner.webp" alt="ServiceNow Global Elite Partner" width="600" height="600">
+          <div>
+            <p class="glance-title">ServiceNow partner segments</p>
+            <p class="ladder-cap">NTT DATA sits in the top segment.</p>
+          </div>
+        </div>
         <ol class="ladder" aria-label="ServiceNow partner segments, lowest to highest">
           <li style="--i:1">Registered</li><li style="--i:2">Select</li><li style="--i:3">Premier</li><li style="--i:4">Elite</li><li style="--i:5" class="top">Global Elite</li>
         </ol>
-        <p class="ladder-cap">NTT DATA sits in the top segment.</p>
       </div><p class="visual-note" style="margin-top:14px"><span class="note">Note: tier claim and segment names as on the homepage. Check against the current ServiceNow Partner Program guide.</span></p></div>
     </div>
   </div>
@@ -2808,8 +2815,7 @@ dialog.sitemap::backdrop{background:rgba(7,15,38,.62)}
   <div class="wrap">
     <div class="proof-card">
       <div class="proof-badge">
-        <span class="who"><span class="now-dot" aria-hidden="true"></span>ServiceNow</span>
-        <span class="tier">Global <em>Elite</em> Partner</span>
+        <img class="badge-img" src="assets/servicenow-global-elite-partner.webp" alt="ServiceNow Global Elite Partner" width="600" height="600">
         <p>The highest segment in the ServiceNow Partner Program, held for consulting, implementation and resale.</p>
       </div>
       <div class="stat"><b>500+</b><span>active ServiceNow clients</span></div>
@@ -3211,8 +3217,7 @@ dialog.sitemap::backdrop{background:rgba(7,15,38,.62)}
   <div class="wrap">
     <div class="proof-card">
       <div class="proof-badge">
-        <span class="who"><span class="now-dot" aria-hidden="true"></span>ServiceNow</span>
-        <span class="tier">Global <em>Elite</em> Partner</span>
+        <img class="badge-img" src="assets/servicenow-global-elite-partner.webp" alt="ServiceNow Global Elite Partner" width="600" height="600">
         <p>The highest segment in the ServiceNow Partner Program, held for consulting, implementation and resale.</p>
       </div>
       <div class="stat"><b>500+</b><span>active ServiceNow clients</span></div>
@@ -3295,8 +3300,7 @@ dialog.sitemap::backdrop{background:rgba(7,15,38,.62)}
         <li>A one-page roadmap for the next 12 months</li>
       </ul>
       <div class="mini-badge">
-        <span class="who"><span class="now-dot" aria-hidden="true"></span>ServiceNow</span>
-        <span class="tier">Global <em>Elite</em> Partner</span>
+        <img class="badge-img" src="assets/servicenow-global-elite-partner.webp" alt="ServiceNow Global Elite Partner" width="600" height="600">
         <span>500+ active clients, 1,400+ practitioners, 50 countries.</span>
       </div>
     </div>
@@ -3425,8 +3429,7 @@ dialog.sitemap::backdrop{background:rgba(7,15,38,.62)}
         <li><div><b>A suggested next step</b><span>Often a value workshop, sometimes a demo or a reference call.</span></div></li>
       </ol>
       <div class="mini-badge">
-        <span class="who"><span class="now-dot" aria-hidden="true"></span>ServiceNow</span>
-        <span class="tier">Global <em>Elite</em> Partner</span>
+        <img class="badge-img" src="assets/servicenow-global-elite-partner.webp" alt="ServiceNow Global Elite Partner" width="600" height="600">
         <span>500+ active clients, 1,400+ practitioners, 50 countries.</span>
       </div>
     </div>
@@ -3464,8 +3467,8 @@ dialog.sitemap::backdrop{background:rgba(7,15,38,.62)}
   <div class="wrap">
     <div class="foot-grid">
       <div>
-        <span class="brand"><span class="brand-mark">NTT DATA</span><span class="brand-sub">Business Solutions</span></span>
-        <div class="foot-lockup"><span class="now-dot" aria-hidden="true"></span>ServiceNow Global Elite Partner</div>
+        <span class="brand"><img class="brand-logo" src="assets/ntt-data-logo.png" alt="NTT DATA" width="1313" height="269"><span class="brand-sub">Business Solutions</span></span>
+        <div class="foot-lockup"><img class="foot-badge" src="assets/servicenow-global-elite-partner.webp" alt="ServiceNow Global Elite Partner" width="600" height="600"></div>
       </div>
       <div>
         <h4>Themes</h4>
@@ -3481,8 +3484,8 @@ dialog.sitemap::backdrop{background:rgba(7,15,38,.62)}
       </div>
     </div>
     <div class="legal">
-      <p>Design mock prepared by Pixels and Ink Ltd for review by NTT DATA Business Solutions Ltd. Not a published NTT DATA website. ServiceNow and product names are trademarks of ServiceNow, Inc.</p>
-      <p>Site concept v0.2 · December 2026</p>
+      <p>Design mock prepared by Pixels and Ink Ltd for review by NTT DATA Business Solutions Ltd. Not a published NTT DATA website. The NTT DATA logo, the ServiceNow partner badge and product names are trademarks of their owners.</p>
+      <p>Site concept v0.3 · December 2026</p>
     </div>
   </div>
 </footer>

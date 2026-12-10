@@ -358,16 +358,31 @@ def delivery(intro="The same four stages apply to every solution in the portfoli
 </section>'''
 
 
+# Official brand assets, supplied by the client side (files in assets/).
+LOGO_SRC = "assets/ntt-data-logo.png"
+BADGE_SRC = "assets/servicenow-global-elite-partner.webp"
+
+
+def logo_img(alt=""):
+    return f'<img class="brand-logo" src="{LOGO_SRC}" alt="{alt}" width="1313" height="269">'
+
+
+def badge_img(cls="badge-img", alt="ServiceNow Global Elite Partner"):
+    return f'<img class="{cls}" src="{BADGE_SRC}" alt="{alt}" width="600" height="600">'
+
+
+PROOF_BADGE = f'''<div class="proof-badge">
+        {badge_img()}
+        <p>The highest segment in the ServiceNow Partner Program, held for consulting, implementation and resale.</p>
+      </div>'''
+
+
 def proof_card(show_notes=False):
     notes = ""
     if show_notes:
         notes = f'<div class="proof-note">{note("tier and figures as on the homepage. Confirm with the client.")}</div>'
     return f'''<div class="proof-card">
-      <div class="proof-badge">
-        <span class="who"><span class="now-dot" aria-hidden="true"></span>ServiceNow</span>
-        <span class="tier">Global <em>Elite</em> Partner</span>
-        <p>The highest segment in the ServiceNow Partner Program, held for consulting, implementation and resale.</p>
-      </div>
+      {PROOF_BADGE}
       <div class="stat"><b>500+</b><span>active ServiceNow clients</span></div>
       <div class="stat"><b>1,400+</b><span>ServiceNow practitioners</span></div>
       <div class="stat"><b>50</b><span>countries serviced</span></div>
@@ -490,6 +505,7 @@ def page_home():
     h = read("home.html")
     for k in ORDER:
         h = h.replace(f"<!--PANEL:{k}-->", PANELS[k])
+    h = h.replace("<!--PROOF-BADGE-->", PROOF_BADGE)
     h = h.replace("<!--PORTFOLIO-GRID-->", card_grid(SOLUTIONS, filters=True))
     h = h.replace("<!--STORIES-->", story_cards(STORIES))
     h = h.replace("<!--REPORT-FORM-->", form("home", "Get the report", "Tell us where to send it. It takes less than a minute.", "Send me the report", next_route="insights/thank-you"))
@@ -706,11 +722,16 @@ def page_sap():
 
 def page_why():
     ladder = '''<div><div class="ladder-card">
-        <p class="glance-title"><span class="now-dot" aria-hidden="true"></span>ServiceNow partner segments</p>
+        <div class="ladder-head">
+          ''' + badge_img() + '''
+          <div>
+            <p class="glance-title">ServiceNow partner segments</p>
+            <p class="ladder-cap">NTT DATA sits in the top segment.</p>
+          </div>
+        </div>
         <ol class="ladder" aria-label="ServiceNow partner segments, lowest to highest">
           <li style="--i:1">Registered</li><li style="--i:2">Select</li><li style="--i:3">Premier</li><li style="--i:4">Elite</li><li style="--i:5" class="top">Global Elite</li>
         </ol>
-        <p class="ladder-cap">NTT DATA sits in the top segment.</p>
       </div><p class="visual-note" style="margin-top:14px">''' + note("tier claim and segment names as on the homepage. Check against the current ServiceNow Partner Program guide.") + "</p></div>"
     hero = phero(
         [("Home", ""), ("Why NTT DATA", None)],
@@ -1018,9 +1039,8 @@ def page_thanks():
 
 
 def mini_badge():
-    return '''<div class="mini-badge">
-        <span class="who"><span class="now-dot" aria-hidden="true"></span>ServiceNow</span>
-        <span class="tier">Global <em>Elite</em> Partner</span>
+    return f'''<div class="mini-badge">
+        {badge_img()}
         <span>500+ active clients, 1,400+ practitioners, 50 countries.</span>
       </div>'''
 
@@ -1176,7 +1196,7 @@ def build():
 
 <div class="mockbar" role="note" aria-label="About this mock">
   <div class="wrap">
-    <span><strong>Design mock</strong> · Site concept v0.2 · Pixels and Ink for NTT DATA Business Solutions · Not a live site</span>
+    <span><strong>Design mock</strong> · Site concept v0.3 · Pixels and Ink for NTT DATA Business Solutions · Not a live site</span>
     <span class="tools">
       <span class="tpl">Template: <b id="tplName">Homepage</b></span>
       <button type="button" id="pagesBtn">All pages ({count})</button>
@@ -1188,12 +1208,12 @@ def build():
 <header class="site-header" id="top">
   <div class="wrap header-row">
     <a class="brand" href="#/" aria-label="NTT DATA Business Solutions, home">
-      <span class="brand-mark">NTT DATA</span>
+      {logo_img()}
       <span class="brand-sub">Business Solutions</span>
     </a>
     <div class="lockup">
-      <span class="now-dot" aria-hidden="true"></span>
-      <span>ServiceNow <small>Global Elite Partner</small></span>
+      {badge_img("lockup-badge", "ServiceNow")}
+      <span>Global Elite <small>Partner</small></span>
     </div>
     <nav class="site-nav" aria-label="Primary"><ul>{nav}</ul></nav>
     <a class="btn btn-primary btn-sm header-cta" href="#/contact">Talk to an expert</a>
@@ -1208,8 +1228,8 @@ def build():
   <div class="wrap">
     <div class="foot-grid">
       <div>
-        <span class="brand"><span class="brand-mark">NTT DATA</span><span class="brand-sub">Business Solutions</span></span>
-        <div class="foot-lockup"><span class="now-dot" aria-hidden="true"></span>ServiceNow Global Elite Partner</div>
+        <span class="brand">{logo_img("NTT DATA")}<span class="brand-sub">Business Solutions</span></span>
+        <div class="foot-lockup">{badge_img("foot-badge")}</div>
       </div>
       <div>
         <h4>Themes</h4>
@@ -1225,8 +1245,8 @@ def build():
       </div>
     </div>
     <div class="legal">
-      <p>Design mock prepared by Pixels and Ink Ltd for review by NTT DATA Business Solutions Ltd. Not a published NTT DATA website. ServiceNow and product names are trademarks of ServiceNow, Inc.</p>
-      <p>Site concept v0.2 · December 2026</p>
+      <p>Design mock prepared by Pixels and Ink Ltd for review by NTT DATA Business Solutions Ltd. Not a published NTT DATA website. The NTT DATA logo, the ServiceNow partner badge and product names are trademarks of their owners.</p>
+      <p>Site concept v0.3 · December 2026</p>
     </div>
   </div>
 </footer>

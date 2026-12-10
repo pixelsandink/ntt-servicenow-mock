@@ -32,6 +32,7 @@ jobs:
         run: |
           mkdir public
           cp index.html public/
+          cp -r assets public/
 
       - name: Check the FTP details have been added to this repository
         run: |

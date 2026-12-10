@@ -71,15 +71,18 @@ h1,h2,h3,h4{font-family:var(--display);font-weight:300;color:var(--navy);text-wr
 
 /* ---------- Header ---------- */
 .site-header{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.97);border-bottom:1px solid var(--line)}
-.header-row{display:flex;align-items:center;gap:14px 26px;min-height:74px;flex-wrap:wrap}
-.brand{display:flex;flex-direction:column;text-decoration:none;line-height:1;flex:none}
-.brand-mark{font:700 23px/1 var(--body);letter-spacing:.025em;color:var(--blue)}
-.brand-sub{font:500 11.5px/1 var(--body);color:var(--navy);margin-top:5px}
-.lockup{display:flex;align-items:center;gap:9px;padding-left:22px;border-left:1px solid var(--line);font:600 13px/1.2 var(--body);color:var(--navy);flex:none}
+.header-row{display:flex;align-items:center;gap:14px 22px;min-height:74px;flex-wrap:wrap}
+.brand{display:flex;flex-direction:column;align-items:flex-start;text-decoration:none;line-height:1;flex:none}
+.brand-logo{display:block;height:30px;width:auto}
+/* descriptor sits under the wordmark, clear of the symbol (26% of the logo's width) */
+.brand-sub{font:500 11.5px/1 var(--body);color:var(--navy);margin:6px 0 0 26%;white-space:nowrap}
+.lockup{display:flex;align-items:center;gap:7px;padding-left:18px;border-left:1px solid var(--line);font:600 13px/1.2 var(--body);color:var(--navy);flex:none}
 .lockup small{display:block;font:500 11.5px/1.2 var(--body);color:var(--muted)}
+/* the badge file carries its own 5% clear margin */
+.lockup-badge{display:block;width:52px;height:52px;flex:none;margin:-2px 0}
 .now-dot{width:11px;height:11px;border-radius:50%;background:var(--now-green);box-shadow:0 0 0 4px rgba(98,216,78,.22);flex:none}
 .site-nav{margin-left:auto}
-.site-nav ul{display:flex;gap:22px;align-items:center}
+.site-nav ul{display:flex;gap:20px;align-items:center}
 .site-nav a{font:500 15px/1 var(--body);color:var(--navy);text-decoration:none;padding:8px 0;display:inline-flex;align-items:center;gap:8px;border-bottom:2px solid transparent;white-space:nowrap}
 .site-nav a:hover{border-bottom-color:var(--c,var(--blue))}
 .site-nav a[style]::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c)}
@@ -117,10 +120,8 @@ h1,h2,h3,h4{font-family:var(--display);font-weight:300;color:var(--navy);text-wr
 /* ---------- Proof strip ---------- */
 .proof{position:relative;z-index:2;margin-top:-76px}
 .proof-card{background:#fff;border-radius:20px;box-shadow:0 22px 60px rgba(7,15,38,.16);display:grid;grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,1fr));overflow:hidden}
-.proof-badge{background:var(--now-teal);color:#fff;padding:30px 34px;display:flex;flex-direction:column;gap:10px;justify-content:center}
-.proof-badge .who{display:flex;align-items:center;gap:10px;font:600 15px/1 var(--body);letter-spacing:.01em}
-.proof-badge .tier{font:300 38px/1.05 var(--display);letter-spacing:-.015em}
-.proof-badge .tier em{font-style:normal;color:var(--now-green)}
+.proof-badge{background:var(--now-teal);color:#fff;padding:20px 30px 20px 20px;display:flex;align-items:center;gap:16px}
+.badge-img{display:block;flex:none;width:150px;height:150px}
 .proof-badge p{font-size:14.5px;line-height:1.45;color:#B9D3DE}
 .stat{padding:30px 28px;border-left:1px solid var(--line);display:flex;flex-direction:column;gap:8px;justify-content:center}
 .stat b{font:300 50px/1 var(--display);color:var(--navy);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
@@ -301,13 +302,14 @@ h1,h2,h3,h4{font-family:var(--display);font-weight:300;color:var(--navy);text-wr
 .btn-line:hover{background:rgba(0,114,188,.07)}
 .site-footer{background:var(--navy);color:#A9B4C6;font-size:14.5px;padding:56px 0 34px}
 .foot-grid{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:36px}
-.site-footer .brand-mark{color:#fff}
+.site-footer .brand-logo{height:34px;filter:brightness(0) invert(1)}
 .site-footer .brand-sub{color:#A9B4C6}
 .foot-grid h4{font:600 13px/1 var(--body);letter-spacing:.1em;text-transform:uppercase;color:#fff;margin-bottom:16px}
 .foot-grid li+li{margin-top:10px}
 .site-footer a{color:#D5DEEA;text-decoration:none}
 .site-footer a:hover{text-decoration:underline}
-.foot-lockup{display:flex;align-items:center;gap:10px;margin-top:22px;color:#fff;font-weight:600}
+.foot-lockup{margin-top:22px}
+.foot-badge{display:block;width:112px;height:112px;margin-left:-6px}
 .legal{border-top:1px solid rgba(255,255,255,.14);margin-top:40px;padding-top:22px;display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between;font-size:13px;line-height:1.5}
 .legal p{max-width:70ch}
 
@@ -342,12 +344,15 @@ h1,h2,h3,h4{font-family:var(--display);font-weight:300;color:var(--navy);text-wr
   .map-foot b{flex-basis:100%}
   .map-foot b+span::before{display:none}
   .lockup{padding-left:14px}
+  .lockup-badge{width:46px;height:46px}
+  .brand-logo{height:26px}
   .header-cta{display:none}
   .hero{padding:44px 0 120px}
   .lane{grid-template-columns:minmax(0,1fr);gap:12px}
   .proof-card{grid-template-columns:minmax(0,1fr)}
   .stat{border-left:0;border-top:1px solid var(--line);padding:22px 24px}
-  .proof-badge{padding:26px 24px}
+  .proof-badge{padding:16px 22px 16px 14px}
+  .proof-badge .badge-img{width:122px;height:122px}
   .cards,.stories,.fields,.foot-grid{grid-template-columns:minmax(0,1fr)}
   .steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:20px}
   .steps li:nth-child(2)::before{right:0}
