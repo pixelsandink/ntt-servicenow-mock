@@ -505,6 +505,7 @@ def page_home():
     h = read("home.html")
     for k in ORDER:
         h = h.replace(f"<!--PANEL:{k}-->", PANELS[k])
+    h = h.replace("<!--HERO-BADGE-->", badge_img("hero-badge"))
     h = h.replace("<!--PROOF-BADGE-->", PROOF_BADGE)
     h = h.replace("<!--PORTFOLIO-GRID-->", card_grid(SOLUTIONS, filters=True))
     h = h.replace("<!--STORIES-->", story_cards(STORIES))
