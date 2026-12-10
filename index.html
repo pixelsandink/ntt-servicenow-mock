@@ -51,7 +51,7 @@ p{margin:0}
 ul,ol{margin:0;padding:0;list-style:none}
 h1,h2,h3,h4{font-family:var(--display);font-weight:300;color:var(--navy);text-wrap:balance;margin:0;letter-spacing:-.012em}
 :focus-visible{outline:3px solid var(--sky);outline-offset:3px;border-radius:6px}
-[id]{scroll-margin-top:96px}
+[id]{scroll-margin-top:140px}
 [hidden]{display:none !important}
 .wrap{width:min(1200px,100% - 48px);margin-inline:auto}
 .skip{position:absolute;left:-9999px;top:8px;background:#fff;color:var(--navy);padding:10px 14px;border-radius:8px;z-index:50}
@@ -86,8 +86,10 @@ h1,h2,h3,h4{font-family:var(--display);font-weight:300;color:var(--navy);text-wr
 .play::before{content:"";width:0;height:0;border-left:11px solid currentColor;border-top:7px solid transparent;border-bottom:7px solid transparent;margin-right:2px}
 
 /* ---------- Header ---------- */
-.site-header{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.97);border-bottom:1px solid var(--line)}
-.header-row{display:flex;align-items:center;gap:14px 28px;min-height:74px;flex-wrap:wrap}
+/* Two rows on the page's own grid: brand, partner badge and the call to action above, navigation below.
+   The divider between the rows is drawn on the header so it runs edge to edge. */
+.site-header{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.97) linear-gradient(var(--line),var(--line)) left bottom 48px / 100% 1px no-repeat;border-bottom:1px solid var(--line)}
+.header-row{display:flex;align-items:center;gap:14px 28px;padding-top:12px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;text-decoration:none;line-height:1;flex:none}
 .brand-logo{display:block;height:32px;width:auto}
 .lockup{display:flex;align-items:center;gap:7px;padding-left:18px;border-left:1px solid var(--line);font:600 13px/1.2 var(--body);color:var(--navy);flex:none}
@@ -95,8 +97,9 @@ h1,h2,h3,h4{font-family:var(--display);font-weight:300;color:var(--navy);text-wr
 /* the badge file carries its own 5% clear margin */
 .lockup-badge{display:block;width:52px;height:52px;flex:none;margin:-2px 0}
 .now-dot{width:11px;height:11px;border-radius:50%;background:var(--now-green);box-shadow:0 0 0 4px rgba(98,216,78,.22);flex:none}
-.site-nav{margin-left:auto}
-.site-nav ul{display:flex;gap:28px;align-items:center}
+.site-nav{order:3;flex:0 0 100%}
+.site-nav ul{display:flex;gap:30px;align-items:center;min-height:48px}
+.header-cta{margin-left:auto}
 .site-nav a{font:500 15px/1 var(--body);color:var(--navy);text-decoration:none;padding:8px 0;display:inline-flex;align-items:center;gap:8px;border-bottom:2px solid transparent;white-space:nowrap}
 .site-nav a:hover{border-bottom-color:var(--c,var(--blue))}
 .site-nav a[style]::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c)}
@@ -105,10 +108,6 @@ h1,h2,h3,h4{font-family:var(--display);font-weight:300;color:var(--navy);text-wr
 .nav-always{font:500 15px/1 var(--body);color:var(--muted)}
 /* a hairline closes the "Always" group, so the three pillars read as one set */
 .nav-pillars::after{content:"";width:1px;height:22px;background:#C9D0D8;margin-left:16px}
-/* on wide screens the header (and the mock bar above it) runs wider than the page, so the nav has room */
-@media (min-width:1401px){
-  .site-header .wrap,.mockbar .wrap{width:min(1400px,100% - 48px)}
-}
 
 /* ---------- Hero ---------- */
 .hero{position:relative;background:var(--navy);color:#fff;overflow:hidden;padding:56px 0 148px}
@@ -409,15 +408,6 @@ h1,h2,h3,h4{font-family:var(--display);font-weight:300;color:var(--navy);text-wr
 .legal p{max-width:70ch}
 
 /* ---------- Responsive ---------- */
-@media (max-width:1400px){
-  /* nav takes its own row; the divider above it is drawn on the header so it runs edge to edge */
-  .site-nav{order:3;flex:0 0 100%;margin:0}
-  .site-nav ul{gap:30px;min-height:48px}
-  .site-header{background-image:linear-gradient(var(--line),var(--line));background-repeat:no-repeat;background-size:100% 1px;background-position:left bottom 48px}
-  .header-row{padding-top:12px}
-  .header-cta{margin-left:auto}
-  [id]{scroll-margin-top:140px}
-}
 @media (max-width:1080px){
   .hero{padding:56px 0 132px}
   .hero-grid,.pillar-grid,.elite-grid,.gated-grid,.section-head,.closing-grid{grid-template-columns:minmax(0,1fr)}
